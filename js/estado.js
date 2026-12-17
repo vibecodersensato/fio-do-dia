@@ -16,6 +16,7 @@ export function criarEstadoInicial() {
     devDesbloqueado: false,
     formatoDev: 'commit',
     ultimaFalhaProvaEm: null,
+    ultimosDesafiosIds: [],
     baralhoNormal: criarBaralhoVazio(),
     baralhoDev: criarBaralhoVazio(),
     sequencia: {
@@ -93,6 +94,9 @@ export function migrarEstado(bruto) {
       typeof bruto.ultimaFalhaProvaEm === 'number' && Number.isFinite(bruto.ultimaFalhaProvaEm)
         ? bruto.ultimaFalhaProvaEm
         : null,
+    ultimosDesafiosIds: Array.isArray(bruto.ultimosDesafiosIds)
+      ? bruto.ultimosDesafiosIds.filter((id) => typeof id === 'string' && id.trim().length > 0)
+      : [],
     baralhoNormal: normalizarBaralho(bruto.baralhoNormal),
     baralhoDev: normalizarBaralho(bruto.baralhoDev),
     sequencia: normalizarSequencia(bruto.sequencia),
