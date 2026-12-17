@@ -22,6 +22,8 @@ Pílulas diárias de sabedoria em português, curtas, originais e sem propaganda
 - **Favoritas em lista única:** marque e remova frases de qualquer modo com indicação de origem e ordenação das mais recentes primeiro.
 - **Compartilhamento em texto, imagem e formatos dev:** compartilhe o fio atual como texto, imagem PNG gerada no visual do modo ativo (com prévia ao vivo), comentário de código ou mensagem de commit, com toast e retorno visual imediato e fallbacks claros para cópia ou download.
 - **Sequência diária, níveis dev e atalhos:** acompanha seus dias consecutivos preservando a maior sequência, exibe seu nível dev (Estagiário a Tech Lead) e oferece atalhos de teclado (`N` próximo fio, `F` favoritar e `S` compartilhar) no modo dev.
+- **Validação no ambiente de testes:** barra de status disponível apenas em servidor local (`localhost` / `127.0.0.1`) para validar os 3 acervos e listar cada item recusado com seu motivo — completamente ausente na versão publicada.
+- **Uso offline após a primeira visita:** após o primeiro carregamento com conexão, o Service Worker mantém toda a aplicação e os acervos funcionando normalmente sem internet, exibindo aviso claro com opção de tentar novamente caso falte conexão no primeiro acesso.
 
 ## Tecnologias
 
@@ -35,6 +37,7 @@ Pílulas diárias de sabedoria em português, curtas, originais e sem propaganda
 ```text
 .
 ├── index.html          # Página principal da aplicação
+├── sw.js               # Service Worker para funcionamento offline
 ├── assets/             # Logo, favicon, fontes locais (woff2) e imagem de abertura
 ├── css/                # Tokens de tema e estilos responsivos
 ├── data/               # Acervos em JSON (frases normais, frases dev e desafios)

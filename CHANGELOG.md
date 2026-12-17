@@ -6,6 +6,8 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 
 ### Adicionado
 
+- Funcionamento offline completo após a primeira visita via Service Worker com cache versionado e aviso claro com opção de tentar novamente caso falte conexão no primeiro acesso.
+- Barra de status de validação exclusiva do ambiente de testes local (`localhost` / `127.0.0.1`), permitindo validar todas as frases e desafios e consultar itens recusados com motivo, totalmente ausente na versão publicada.
 - Favoritas em lista única (mais recentes primeiro) com indicação do modo de origem, remoção e estado vazio orientador.
 - Tela dedicada de compartilhamento com prévia em Canvas PNG no visual do modo ativo, envio em texto, imagem, comentário de código e mensagem de commit, toast flutuante com retorno visual no botão e fallbacks automáticos.
 - Contagem de sequência de dias seguidos pelo relógio local, progressão de níveis no modo dev (Estagiário a Tech Lead) pela maior sequência e atalhos de teclado (`N`, `F`, `S`) exclusivos da leitura no modo dev.
