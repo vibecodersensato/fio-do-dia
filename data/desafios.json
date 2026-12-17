@@ -1,0 +1,362 @@
+[
+  {
+    "id": "dev-q-001",
+    "pergunta": "Em JavaScript, qual método de array cria um novo array apenas com os elementos que passam em um teste?",
+    "alternativas": [
+      "A) map()",
+      "B) filter()",
+      "C) reduce()",
+      "D) forEach()"
+    ],
+    "respostaCerta": "B",
+    "explicacao": "filter() retorna um novo array contendo somente os itens para os quais a função retorna verdadeiro."
+  },
+  {
+    "id": "dev-q-002",
+    "pergunta": "No Git, qual comando mostra quais arquivos foram modificados ou estão preparados para commit?",
+    "alternativas": [
+      "A) git status",
+      "B) git init",
+      "C) git clone",
+      "D) git remote"
+    ],
+    "respostaCerta": "A",
+    "explicacao": "git status exibe o estado atual da árvore de trabalho e da área de stage."
+  },
+  {
+    "id": "dev-q-003",
+    "pergunta": "Qual código de status HTTP indica que um recurso não foi encontrado no servidor?",
+    "alternativas": [
+      "A) 200",
+      "B) 301",
+      "C) 404",
+      "D) 500"
+    ],
+    "respostaCerta": "C",
+    "explicacao": "404 Not Found indica que o servidor não encontrou o recurso solicitado naquele endereço."
+  },
+  {
+    "id": "dev-q-004",
+    "pergunta": "Em HTML5, qual atributo de imagem fornece texto alternativo para leitores de tela e casos em que a imagem não carrega?",
+    "alternativas": [
+      "A) title",
+      "B) alt",
+      "C) src",
+      "D) href"
+    ],
+    "respostaCerta": "B",
+    "explicacao": "O atributo alt descreve a imagem para acessibilidade e aparece como alternativa quando ela falha."
+  },
+  {
+    "id": "dev-q-005",
+    "pergunta": "Em CSS, qual recurso permite adaptar estilos automaticamente para usuários que preferem menos animações?",
+    "alternativas": [
+      "A) @media (prefers-reduced-motion: reduce)",
+      "B) @media (no-animation: true)",
+      "C) @supports (motion: off)",
+      "D) @keyframes reduced"
+    ],
+    "respostaCerta": "A",
+    "explicacao": "A media query prefers-reduced-motion detecta a preferência de movimento reduzido do sistema operacional."
+  },
+  {
+    "id": "dev-q-006",
+    "pergunta": "Em JavaScript, qual a diferença principal entre === e ==?",
+    "alternativas": [
+      "A) === compara valor e tipo sem conversão implícita",
+      "B) == só funciona com números inteiros",
+      "C) === funciona apenas com strings",
+      "D) Não há diferença entre os dois operadores"
+    ],
+    "respostaCerta": "A",
+    "explicacao": "A igualdade estrita (===) exige mesmo tipo e mesmo valor, evitando coerções inesperadas."
+  },
+  {
+    "id": "dev-q-007",
+    "pergunta": "Qual propriedade DOM insere texto puro em um elemento sem interpretar tags HTML (ajudando a evitar XSS)?",
+    "alternativas": [
+      "A) innerHTML",
+      "B) outerHTML",
+      "C) textContent",
+      "D) insertAdjacentHTML"
+    ],
+    "respostaCerta": "C",
+    "explicacao": "textContent trata o conteúdo estritamente como texto, nunca executando HTML ou scripts embutidos."
+  },
+  {
+    "id": "dev-q-008",
+    "pergunta": "Em JSON válido, como devem ser escritas as chaves de um objeto?",
+    "alternativas": [
+      "A) Entre aspas simples",
+      "B) Sem aspas",
+      "C) Entre aspas duplas",
+      "D) Entre crases"
+    ],
+    "respostaCerta": "C",
+    "explicacao": "A especificação JSON exige aspas duplas tanto nas chaves quanto nas strings."
+  },
+  {
+    "id": "dev-q-009",
+    "pergunta": "O que faz a declaração const em JavaScript ao declarar um objeto?",
+    "alternativas": [
+      "A) Impede reatribuir a variável, mas propriedades internas ainda podem mudar",
+      "B) Torna o objeto automaticamente imutável em todos os níveis",
+      "C) Impede que o objeto seja passado para funções",
+      "D) Só permite armazenar números e strings"
+    ],
+    "respostaCerta": "A",
+    "explicacao": "const bloqueia a reatribuição da referência da variável, não congela automaticamente as propriedades do objeto."
+  },
+  {
+    "id": "dev-q-010",
+    "pergunta": "Qual estrutura de dados do JavaScript garante naturalmente que não haja valores duplicados?",
+    "alternativas": [
+      "A) Array",
+      "B) Set",
+      "C) Date",
+      "D) RegExp"
+    ],
+    "respostaCerta": "B",
+    "explicacao": "Set armazena apenas valores únicos e oferece busca rápida com has()."
+  },
+  {
+    "id": "dev-q-011",
+    "pergunta": "No navegador, qual API permite salvar pares chave-valor simples que persistem mesmo após fechar a aba?",
+    "alternativas": [
+      "A) sessionStorage",
+      "B) localStorage",
+      "C) history",
+      "D) console"
+    ],
+    "respostaCerta": "B",
+    "explicacao": "localStorage mantém os dados no dispositivo entre sessões, enquanto sessionStorage limpa ao fechar a aba."
+  },
+  {
+    "id": "dev-q-012",
+    "pergunta": "Em CSS, como se declara uma variável personalizada (custom property) no seletor :root?",
+    "alternativas": [
+      "A) $cor-principal: #1B2E4B;",
+      "B) @cor-principal: #1B2E4B;",
+      "C) --cor-principal: #1B2E4B;",
+      "D) var-cor-principal: #1B2E4B;"
+    ],
+    "respostaCerta": "C",
+    "explicacao": "Custom properties em CSS sempre começam com dois hifens (--) e são lidas com var(--nome)."
+  },
+  {
+    "id": "dev-q-013",
+    "pergunta": "Para que serve um Service Worker em uma aplicação web?",
+    "alternativas": [
+      "A) Compilar código TypeScript no servidor",
+      "B) Interceptar requisições e gerenciar cache para uso offline",
+      "C) Substituir completamente o HTML da página",
+      "D) Criar bancos SQL no servidor remoto"
+    ],
+    "respostaCerta": "B",
+    "explicacao": "O Service Worker roda em segundo plano no navegador e permite servir arquivos do cache sem internet."
+  },
+  {
+    "id": "dev-q-014",
+    "pergunta": "Em Git, o que significa fazer um commit atômico?",
+    "alternativas": [
+      "A) Um commit gigante com todas as alterações do mês",
+      "B) Um commit focado em uma única mudança coerente e completa",
+      "C) Um commit sem mensagem",
+      "D) Um commit feito diretamente na pasta de backup"
+    ],
+    "respostaCerta": "B",
+    "explicacao": "Commits atômicos isolam uma única intenção, facilitando revisão, entendimento e reversão."
+  },
+  {
+    "id": "dev-q-015",
+    "pergunta": "Qual elemento HTML semântico representa o conteúdo principal único de uma página?",
+    "alternativas": [
+      "A) <div>",
+      "B) <main>",
+      "C) <span>",
+      "D) <aside>"
+    ],
+    "respostaCerta": "B",
+    "explicacao": "<main> identifica o conteúdo dominante do documento e ajuda leitores de tela a ir direto ao ponto."
+  },
+  {
+    "id": "dev-q-016",
+    "pergunta": "Qual método HTTP é usado convencionalmente apenas para ler dados sem alterar o estado no servidor?",
+    "alternativas": [
+      "A) POST",
+      "B) DELETE",
+      "C) GET",
+      "D) PATCH"
+    ],
+    "respostaCerta": "C",
+    "explicacao": "GET é um método seguro e idempotente destinado à leitura de recursos."
+  },
+  {
+    "id": "dev-q-017",
+    "pergunta": "Em acessibilidade web (WCAG 2.1 AA), qual é o contraste mínimo recomendado para texto normal?",
+    "alternativas": [
+      "A) 1,5:1",
+      "B) 2,5:1",
+      "C) 4,5:1",
+      "D) 10:1"
+    ],
+    "respostaCerta": "C",
+    "explicacao": "A diretriz WCAG 2.1 nível AA exige contraste mínimo de 4,5:1 para texto normal (e 3:1 para texto grande)."
+  },
+  {
+    "id": "dev-q-018",
+    "pergunta": "Em JavaScript, o que retorna JSON.parse(\"invalid\")?",
+    "alternativas": [
+      "A) Retorna null silenciosamente",
+      "B) Lança uma exceção SyntaxError",
+      "C) Retorna um objeto vazio {}",
+      "D) Retorna false"
+    ],
+    "respostaCerta": "B",
+    "explicacao": "JSON.parse() lança SyntaxError quando a string não é JSON válido, por isso deve ficar dentro de try/catch."
+  },
+  {
+    "id": "dev-q-019",
+    "pergunta": "Qual algoritmo clássico embaralha um array de forma uniforme em tempo linear O(n)?",
+    "alternativas": [
+      "A) Bubble Sort",
+      "B) Fisher-Yates",
+      "C) Busca binária",
+      "D) Dijkstra"
+    ],
+    "respostaCerta": "B",
+    "explicacao": "O embaralhamento de Fisher-Yates percorre o array trocando cada posição com um índice aleatório restante, sem viés."
+  },
+  {
+    "id": "dev-q-020",
+    "pergunta": "No CSS Flexbox, qual propriedade centraliza itens ao longo do eixo principal?",
+    "alternativas": [
+      "A) justify-content",
+      "B) align-items",
+      "C) flex-wrap",
+      "D) z-index"
+    ],
+    "respostaCerta": "A",
+    "explicacao": "justify-content alinha no eixo principal; align-items alinha no eixo transversal."
+  },
+  {
+    "id": "dev-q-021",
+    "pergunta": "Por que arquivos com ES Modules (<script type=\"module\">) não devem ser abertos via file:// durante o desenvolvimento?",
+    "alternativas": [
+      "A) Porque navegadores bloqueiam módulos e fetch em file:// por política de CORS",
+      "B) Porque HTML5 não funciona offline",
+      "C) Porque CSS não carrega em file://",
+      "D) Porque o teclado para de funcionar"
+    ],
+    "respostaCerta": "A",
+    "explicacao": "ES Modules exigem CORS, o que falha em file://; um servidor HTTP local simples resolve o problema."
+  },
+  {
+    "id": "dev-q-022",
+    "pergunta": "Qual é a principal vantagem de manter a lógica de negócio separada da manipulação do DOM?",
+    "alternativas": [
+      "A) O código fica mais longo e complexo",
+      "B) Permite testar as regras críticas diretamente no Node.js sem precisar de navegador",
+      "C) Elimina a necessidade de HTML",
+      "D) Impede o uso de CSS"
+    ],
+    "respostaCerta": "B",
+    "explicacao": "Funções puras desacopladas do DOM rodam em milissegundos nos testes automatizados com node --test."
+  },
+  {
+    "id": "dev-q-023",
+    "pergunta": "O que significa a sigla XSS em segurança web?",
+    "alternativas": [
+      "A) Extra Style Sheet",
+      "B) Cross-Site Scripting",
+      "C) XML Server Sync",
+      "D) Extended Session Storage"
+    ],
+    "respostaCerta": "B",
+    "explicacao": "Cross-Site Scripting ocorre quando código malicioso é injetado e executado no navegador de outro usuário."
+  },
+  {
+    "id": "dev-q-024",
+    "pergunta": "Em versionamento semântico (SemVer X.Y.Z), quando incrementamos o número do meio (MINOR, Y)?",
+    "alternativas": [
+      "A) Ao corrigir um pequeno bug sem mudar recursos",
+      "B) Ao adicionar funcionalidade compatível com versões anteriores",
+      "C) Ao introduzir mudança que quebra compatibilidade",
+      "D) A cada commit de documentação"
+    ],
+    "respostaCerta": "B",
+    "explicacao": "MAJOR indica quebra de compatibilidade, MINOR adiciona recurso retrocompatível e PATCH corrige defeitos."
+  },
+  {
+    "id": "dev-q-025",
+    "pergunta": "Qual atributo ARIA faz um leitor de tela anunciar automaticamente atualizações dinâmicas de texto sem mover o foco?",
+    "alternativas": [
+      "A) aria-hidden",
+      "B) aria-live",
+      "C) aria-disabled",
+      "D) aria-controls"
+    ],
+    "respostaCerta": "B",
+    "explicacao": "aria-live=\"polite\" ou \"assertive\" informa ao leitor de tela para ler mudanças naquela região."
+  },
+  {
+    "id": "dev-q-026",
+    "pergunta": "Em JavaScript, qual método remove espaços em branco do início e do fim de uma string?",
+    "alternativas": [
+      "A) slice()",
+      "B) split()",
+      "C) trim()",
+      "D) padStart()"
+    ],
+    "respostaCerta": "C",
+    "explicacao": "trim() devolve uma nova string sem espaços extras nas extremidades."
+  },
+  {
+    "id": "dev-q-027",
+    "pergunta": "Para que serve o arquivo .gitignore em um repositório Git?",
+    "alternativas": [
+      "A) Apagar arquivos do disco automaticamente",
+      "B) Indicar arquivos e pastas que o Git não deve rastrear nem commitar",
+      "C) Bloquear outros desenvolvedores de clonar o projeto",
+      "D) Armazenar senhas de produção"
+    ],
+    "respostaCerta": "B",
+    "explicacao": ".gitignore evita versionar arquivos gerados, caches locais e dados temporários."
+  },
+  {
+    "id": "dev-q-028",
+    "pergunta": "Em CSS, qual unidade é relativa ao tamanho da fonte do elemento raiz (<html>)?",
+    "alternativas": [
+      "A) px",
+      "B) rem",
+      "C) vh",
+      "D) %"
+    ],
+    "respostaCerta": "B",
+    "explicacao": "rem (\"root em\") escala de acordo com o font-size do elemento raiz, respeitando preferências de zoom do usuário."
+  },
+  {
+    "id": "dev-q-029",
+    "pergunta": "Por que usar caminhos relativos (como ./data/frases.json) em sites publicados no GitHub Pages?",
+    "alternativas": [
+      "A) Porque projetos no GitHub Pages frequentemente rodam em subcaminho (/nome-do-repo/)",
+      "B) Porque navegadores não aceitam barras em URLs",
+      "C) Porque caminhos relativos dobram a velocidade da internet",
+      "D) Porque caminhos absolutos só funcionam em celulares"
+    ],
+    "respostaCerta": "A",
+    "explicacao": "Caminhos absolutos começando com / apontam para a raiz do domínio e quebram quando o site está em um subcaminho."
+  },
+  {
+    "id": "dev-q-030",
+    "pergunta": "Qual comando nativo do Node.js executa testes automatizados sem precisar instalar bibliotecas externas?",
+    "alternativas": [
+      "A) node --test",
+      "B) node --spec",
+      "C) npm --unit",
+      "D) node --check"
+    ],
+    "respostaCerta": "A",
+    "explicacao": "O Node.js possui executor de testes embutido acessível via node --test junto com o módulo node:test."
+  }
+]
