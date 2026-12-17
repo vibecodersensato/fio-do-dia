@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Fio do Dia — pílulas diárias de sabedoria curtas, originais e sem repetições precoces."
+    />
+    <title>Fio do Dia</title>
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="stylesheet" href="./assets/fonts/fontes.css" />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+  </head>
+  <body>
+    <div class="pagina">
+      <header class="topo">
+        <div class="marca">
+          <img
+            src="./assets/logo.png"
+            alt="Logo do Fio do Dia"
+            class="marca-logo"
+            width="36"
+            height="36"
+          />
+          <h1 class="marca-titulo">Fio do Dia</h1>
+        </div>
+
+        <div class="selo-progresso" id="selo-baralho" aria-live="polite">
+          <span class="material-symbols-outlined icone-sm" aria-hidden="true">auto_stories</span>
+          <span id="texto-selo-baralho">Carregando baralho...</span>
+        </div>
+      </header>
+
+      <main class="conteudo" id="conteudo-principal">
+        <!-- Abertura animada de 4 segundos -->
+        <section
+          id="secao-abertura"
+          class="abertura"
+          aria-label="Abertura do Fio do Dia"
+        >
+          <div
+            id="cartao-abertura"
+            class="cartao-abertura"
+            role="button"
+            tabindex="0"
+            aria-label="Toque ou pressione Enter para pular a abertura e ler o fio"
+          >
+            <div class="abertura-topo">
+              <span class="abertura-etiqueta">
+                <span
+                  id="icone-periodo"
+                  class="material-symbols-outlined icone-md"
+                  aria-hidden="true"
+                >wb_sunny</span>
+                <span>Abrindo a página do dia...</span>
+              </span>
+              <span id="contador-abertura" class="abertura-tempo" aria-live="off">4s</span>
+            </div>
+
+            <div class="abertura-corpo">
+              <img
+                src="./assets/images/logo-3d.png"
+                alt="Símbolo em 3D do Fio do Dia: fio enrolado formando um balão de fala"
+                class="abertura-imagem"
+                width="96"
+                height="96"
+              />
+              <p id="saudacao-titulo" class="abertura-titulo">Bom dia</p>
+              <p id="saudacao-subtitulo" class="abertura-subtitulo">
+                Um fio novo para começar o dia com leveza.
+              </p>
+            </div>
+
+            <div class="abertura-barra" aria-hidden="true">
+              <div id="abertura-progresso" class="abertura-barra-preenchimento"></div>
+            </div>
+          </div>
+
+          <div class="abertura-acoes">
+            <button id="btn-pular-abertura" type="button" class="btn btn-secundario">
+              <span class="material-symbols-outlined icone-md" aria-hidden="true">skip_next</span>
+              <span>Pular abertura</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Área de leitura do fio -->
+        <section id="secao-leitura" class="leitura" hidden aria-label="Leitura do fio">
+          <!-- Aviso de frase de reserva -->
+          <div id="aviso-reserva" class="alerta alerta-erro" role="alert" hidden>
+            <span class="material-symbols-outlined icone-md alerta-icone" aria-hidden="true"
+              >warning</span
+            >
+            <div class="alerta-texto">
+              <strong class="alerta-titulo">Acervo indisponível no momento</strong>
+              <p class="alerta-descricao">
+                Exibindo um fio de reserva para você não ficar sem leitura hoje.
+              </p>
+            </div>
+          </div>
+
+          <!-- Aviso de armazenamento local indisponível -->
+          <div id="aviso-armazenamento" class="alerta alerta-destaque" role="status" hidden>
+            <span class="material-symbols-outlined icone-md alerta-icone" aria-hidden="true"
+              >info</span
+            >
+            <div class="alerta-texto">
+              <strong class="alerta-titulo">Modo temporário ativo</strong>
+              <p class="alerta-descricao">
+                Seu navegador não permitiu salvar o progresso localmente; o baralho segue normal
+                nesta visita.
+              </p>
+            </div>
+          </div>
+
+          <!-- Comemoração de fim de baralho -->
+          <div
+            id="painel-fim-ciclo"
+            class="alerta alerta-destaque painel-fim-ciclo"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            <span class="material-symbols-outlined icone-lg alerta-icone" aria-hidden="true"
+              >celebration</span
+            >
+            <div class="alerta-texto">
+              <strong class="alerta-titulo">Fim do baralho!</strong>
+              <p class="alerta-descricao">
+                Você percorreu todas as frases deste ciclo sem repetição. Pronto para embaralhar um
+                novo ciclo?
+              </p>
+              <div class="fim-ciclo-acoes">
+                <button id="btn-novo-ciclo" type="button" class="btn btn-primario">
+                  <span class="material-symbols-outlined icone-md" aria-hidden="true"
+                    >shuffle</span
+                  >
+                  <span>Iniciar novo ciclo</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cartão principal do fio -->
+          <article class="cartao-fio" aria-live="polite" aria-atomic="true">
+            <header class="cartao-fio-topo">
+              <span id="fio-contagem" class="fio-meta">Fio 1 de 365 · Restam 364</span>
+              <span class="fio-categoria">
+                <span class="material-symbols-outlined icone-sm" aria-hidden="true"
+                  >auto_stories</span
+                >
+                <span id="fio-categoria-texto">Começo</span>
+              </span>
+            </header>
+
+            <figure class="fio-figura">
+              <blockquote id="fio-texto" class="fio-texto">
+                Carregando seu fio do dia...
+              </blockquote>
+              <figcaption id="fio-autor" class="fio-autor">— Fio do Dia</figcaption>
+            </figure>
+          </article>
+
+          <div class="barra-acoes">
+            <button id="btn-proximo-fio" type="button" class="btn btn-primario">
+              <span>Próximo fio</span>
+              <span class="material-symbols-outlined icone-md" aria-hidden="true"
+                >arrow_forward</span
+              >
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="rodape">
+        <p class="rodape-texto">
+          Fio do Dia · Leitura calma, sem anúncios e sem repetições precoces.
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

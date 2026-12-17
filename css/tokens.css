@@ -1,0 +1,71 @@
+:root {
+  /* Cores — modo normal */
+  --color-primary: #1b2e4b;
+  --color-on-primary: #faf5e8;
+  --color-primary-container: #d6e3ff;
+  --color-on-primary-container: #061b38;
+  --color-secondary: #006d2f;
+  --color-surface: #faf5e8;
+  --color-surface-card: #fffdf7;
+  --color-surface-low: #f3ede0;
+  --color-surface-container: #ece5d5;
+  --color-on-surface-variant: #3d4e6b;
+  --color-border: #d3cbb8;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Cores — modo dev */
+  --color-dev-primary: #4ade80;
+  --color-dev-on-primary: #052e16;
+  --color-dev-primary-container: #14532d;
+  --color-dev-on-primary-container: #dcfce7;
+  --color-dev-surface: #16181d;
+  --color-dev-surface-terminal: #101216;
+  --color-dev-surface-low: #1d2026;
+  --color-dev-surface-container: #242830;
+  --color-dev-on-surface: #e6edf3;
+  --color-dev-on-surface-variant: #9ba6b2;
+  --color-dev-border: #30363d;
+  --color-dev-error: #ffb4ab;
+  --color-dev-error-container: #93000a;
+  --color-dev-on-error-container: #ffdad6;
+
+  /* Tipografia */
+  --font-serif: 'Crimson Pro', Georgia, serif;
+  --font-sans: 'Lato', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, monospace;
+
+  --text-display-lg: 2.5rem;
+  --text-display-lg-mobile: 1.875rem;
+  --text-headline-lg: 1.75rem;
+  --text-headline-md: 1.375rem;
+  --text-title-md: 1.125rem;
+  --text-body-lg: 1.125rem;
+  --text-body-md: 1rem;
+  --text-label-lg: 0.9375rem;
+  --text-label-sm: 0.8125rem;
+  --text-mono-lg: 1.375rem;
+  --text-mono-md: 0.9375rem;
+  --text-mono-sm: 0.8125rem;
+
+  /* Cantos */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Espaçamento */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-page: 20px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-section: 48px;
+
+  /* Movimento */
+  --motion-state-change: 100ms ease-out;
+  --motion-surface-enter: 250ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-surface-exit: 150ms cubic-bezier(0.3, 0, 1, 1);
+}
