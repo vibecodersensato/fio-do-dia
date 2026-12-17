@@ -15,6 +15,9 @@ import {
   avaliarResposta,
   avaliarResultadoProva,
 } from './prova.js';
+import { registrarVisitaDiaria, obterNivelDev } from './sequencia.js';
+import { ehFavorita, alternarFavorita } from './favoritas.js';
+import { interpretarAtalhoDev } from './atalhos.js';
 
 const DURACAO_ABERTURA_MS = 4000;
 const JANELA_TOQUES_MS = 4000;
@@ -28,6 +31,8 @@ const elementos = {
   btnAlternarModo: document.getElementById('btn-alternar-modo'),
   iconeAlternarModo: document.getElementById('icone-alternar-modo'),
   textoAlternarModo: document.getElementById('texto-alternar-modo'),
+  textoSequencia: document.getElementById('texto-sequencia'),
+  textoNivelDev: document.getElementById('texto-nivel-dev'),
   secaoAbertura: document.getElementById('secao-abertura'),
   cartaoAbertura: document.getElementById('cartao-abertura'),
   iconePeriodo: document.getElementById('icone-periodo'),
@@ -55,9 +60,16 @@ const elementos = {
   fioTexto: document.getElementById('fio-texto'),
   fioAutor: document.getElementById('fio-autor'),
   barraAcoesLeitura: document.getElementById('barra-acoes-leitura'),
+  barraDevExtra: document.getElementById('barra-dev-extra'),
   seletorFormatoDev: document.getElementById('seletor-formato-dev'),
   btnFormatoCommit: document.getElementById('btn-formato-commit'),
   btnFormatoComentario: document.getElementById('btn-formato-comentario'),
+  btnFavoritar: document.getElementById('btn-favoritar'),
+  iconeFavoritar: document.getElementById('icone-favoritar'),
+  textoFavoritar: document.getElementById('texto-favoritar'),
+  btnCompartilhar: document.getElementById('btn-compartilhar'),
+  btnVerFavoritas: document.getElementById('btn-ver-favoritas'),
+  textoVerFavoritas: document.getElementById('texto-ver-favoritas'),
   btnProximoFio: document.getElementById('btn-proximo-fio'),
   textoSeloBaralho: document.getElementById('texto-selo-baralho'),
   rodapeTexto: document.getElementById('rodape-texto'),
@@ -139,12 +151,19 @@ function aplicarTemaEMarca() {
     elementos.textoAlternarModo.textContent = ehDev ? 'Modo normal' : 'Modo dev';
   }
 
-  elementos.seletorFormatoDev.hidden = !ehDev;
-  elementos.barraAcoesLeitura.classList.toggle('somente-proximo', !ehDev);
+  elementos.barraDevExtra.hidden = !ehDev;
 
   const formato = normalizarFormatoDev(estadoApp.formatoDev);
   elementos.btnFormatoCommit.setAttribute('aria-pressed', String(formato === 'commit'));
   elementos.btnFormatoComentario.setAttribute('aria-pressed', String(formato === 'comentario'));
+
+  const dias = estadoApp.sequencia?.atual || 1;
+  elementos.textoSequencia.textContent =
+    dias === 1 ? 'Sequência: 1 dia' : `Sequência: ${dias} dias`;
+  const nivel = obterNivelDev(estadoApp.sequencia?.maior || dias);
+  elementos.textoNivelDev.hidden = !ehDev;
+  elementos.textoNivelDev.textContent = `· Nível: ${nivel.nome}`;
+  elementos.textoVerFavoritas.textContent = `Favoritas (${estadoApp.favoritas.length})`;
 }
 
 function atualizarAbertura() {
@@ -234,6 +253,7 @@ function renderizarFio() {
     elementos.fioContagem.textContent = 'Fio de reserva';
     elementos.textoSeloBaralho.textContent = 'Modo de reserva';
     elementos.fioCategoriaTexto.textContent = FRASE_RESERVA.categoria;
+    atualizarBotaoFavoritar(null, modo);
 
     if (ehDev) {
       const formatado = formatarFioDev(FRASE_RESERVA, estadoApp.formatoDev);
@@ -260,6 +280,7 @@ function renderizarFio() {
   elementos.fioContagem.textContent = `Fio ${progresso.vistas} de ${progresso.total} · ${textoRestantes}`;
   elementos.textoSeloBaralho.textContent = `${progresso.vistas}/${progresso.total} · ${textoRestantes}`;
   elementos.fioCategoriaTexto.textContent = frase.categoria;
+  atualizarBotaoFavoritar(frase.id, modo);
 
   if (ehDev) {
     const formatado = formatarFioDev(frase, estadoApp.formatoDev);
@@ -271,6 +292,47 @@ function renderizarFio() {
     elementos.fioDevPrefixo.hidden = true;
     elementos.fioTexto.textContent = `“${frase.texto}”`;
     elementos.fioAutor.textContent = `— ${frase.autor}`;
+  }
+}
+
+function atualizarBotaoFavoritar(fraseId, modo) {
+  const ativa = Boolean(fraseId) && ehFavorita(estadoApp.favoritas, fraseId, modo);
+  elementos.btnFavoritar.disabled = !fraseId;
+  elementos.btnFavoritar.setAttribute('aria-pressed', String(ativa));
+  elementos.btnFavoritar.classList.toggle('btn-favorito-ativo', ativa);
+  elementos.iconeFavoritar.textContent = ativa ? 'bookmark' : 'bookmark_add';
+  elementos.textoFavoritar.textContent = ativa ? 'Favoritada' : 'Favoritar';
+}
+
+function aoClicarFavoritar() {
+  const modo = obterModoAtivo();
+  const acervo = acervos[modo];
+  if (acervo.usandoReserva) return;
+
+  const idAtual = obterIdAtual(estadoApp[obterChaveBaralho(modo)]);
+  if (!idAtual) return;
+
+  const res = alternarFavorita(estadoApp.favoritas, idAtual, modo);
+  estadoApp.favoritas = res.favoritas;
+  persistirEstado();
+  renderizarFio();
+}
+
+function aoPressionarTeclaGlobal(evento) {
+  const acao = interpretarAtalhoDev(evento, {
+    modo: obterModoAtivo(),
+    tela: document.body.dataset.tela || 'leitura',
+    aberturaEncerrada,
+  });
+  if (!acao) return;
+
+  evento.preventDefault();
+  if (acao === 'proximo') {
+    aoClicarProximoFio();
+  } else if (acao === 'favoritar') {
+    aoClicarFavoritar();
+  } else if (acao === 'compartilhar') {
+    elementos.btnCompartilhar.click();
   }
 }
 
@@ -608,6 +670,7 @@ async function iniciar() {
   const storage = obterStorageSeguro();
   const carregado = carregarEstado(storage);
   estadoApp = carregado.estado;
+  estadoApp.sequencia = registrarVisitaDiaria(estadoApp.sequencia);
 
   if (!estadoApp.devDesbloqueado) {
     estadoApp.modoAtual = 'normal';
@@ -633,6 +696,7 @@ async function iniciar() {
   renderizarFio();
 
   elementos.btnMarca.addEventListener('click', aoTocarMarca);
+  elementos.btnFavoritar.addEventListener('click', aoClicarFavoritar);
   elementos.btnProximoFio.addEventListener('click', aoClicarProximoFio);
   elementos.btnNovoCiclo.addEventListener('click', aoClicarNovoCiclo);
   elementos.btnAlternarModo.addEventListener('click', alternarModo);
@@ -642,6 +706,7 @@ async function iniciar() {
   elementos.btnProximoDesafio.addEventListener('click', aoClicarProximoDesafio);
   elementos.btnEntrarDev.addEventListener('click', fecharProvaVoltarLeitura);
   elementos.btnVoltarNormalPosReprovacao.addEventListener('click', fecharProvaVoltarLeitura);
+  document.addEventListener('keydown', aoPressionarTeclaGlobal);
 }
 
 iniciar();
