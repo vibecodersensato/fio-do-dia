@@ -1,4 +1,4 @@
-import { FRASE_RESERVA, validarFrases } from './validador.js';
+import { FRASE_RESERVA, validarFrases, validarDesafios } from './validador.js';
 import {
   sincronizarBaralho,
   obterIdAtual,
@@ -9,8 +9,18 @@ import {
 import { obterSaudacao } from './saudacao.js';
 import { carregarEstado, salvarEstado } from './estado.js';
 import { formatarFioDev, normalizarFormatoDev } from './formato-dev.js';
+import {
+  obterTempoEsperaRestanteMs,
+  sortearDesafios,
+  avaliarResposta,
+  avaliarResultadoProva,
+} from './prova.js';
 
 const DURACAO_ABERTURA_MS = 4000;
+const JANELA_TOQUES_MS = 4000;
+const TOQUES_PISTA = 3;
+const TOQUES_DESBLOQUEIO = 5;
+const LETRAS_ALTERNATIVAS = ['A', 'B', 'C', 'D'];
 
 const elementos = {
   btnMarca: document.getElementById('btn-marca'),
@@ -51,6 +61,27 @@ const elementos = {
   btnProximoFio: document.getElementById('btn-proximo-fio'),
   textoSeloBaralho: document.getElementById('texto-selo-baralho'),
   rodapeTexto: document.getElementById('rodape-texto'),
+  secaoProva: document.getElementById('secao-prova'),
+  btnVoltarProva: document.getElementById('btn-voltar-prova'),
+  provaEtapa: document.getElementById('prova-etapa'),
+  provaAcertos: document.getElementById('prova-acertos'),
+  provaEtapaDesafio: document.getElementById('prova-etapa-desafio'),
+  provaPergunta: document.getElementById('prova-pergunta'),
+  provaAlternativas: document.getElementById('prova-alternativas'),
+  provaFeedback: document.getElementById('prova-feedback'),
+  provaFeedbackIcone: document.getElementById('prova-feedback-icone'),
+  provaFeedbackTitulo: document.getElementById('prova-feedback-titulo'),
+  provaFeedbackExplicacao: document.getElementById('prova-feedback-explicacao'),
+  btnProximoDesafio: document.getElementById('btn-proximo-desafio'),
+  textoProximoDesafio: document.getElementById('texto-proximo-desafio'),
+  provaResultadoAprovado: document.getElementById('prova-resultado-aprovado'),
+  provaAprovadoTitulo: document.getElementById('prova-aprovado-titulo'),
+  btnEntrarDev: document.getElementById('btn-entrar-dev'),
+  provaResultadoReprovado: document.getElementById('prova-resultado-reprovado'),
+  provaReprovadoSelo: document.getElementById('prova-reprovado-selo'),
+  provaFraseNormal: document.getElementById('prova-frase-normal'),
+  provaEsperaTexto: document.getElementById('prova-espera-texto'),
+  btnVoltarNormalPosReprovacao: document.getElementById('btn-voltar-normal-pos-reprovacao'),
 };
 
 let estadoApp = null;
@@ -58,9 +89,22 @@ const acervos = {
   normal: { mapa: new Map(), ids: [], usandoReserva: false },
   dev: { mapa: new Map(), ids: [], usandoReserva: false },
 };
+let desafiosValidos = [];
 let aberturaEncerrada = false;
 let timerAbertura = null;
 let intervaloContagem = null;
+let contagemToques = 0;
+let timerToques = null;
+let timerPista = null;
+let intervaloEsperaProva = null;
+
+let sessaoProva = {
+  ativa: false,
+  desafios: [],
+  indice: 0,
+  acertos: 0,
+  respondido: false,
+};
 
 function obterStorageSeguro() {
   try {
@@ -89,7 +133,7 @@ function aplicarTemaEMarca() {
     ? 'thread.do.dia · Pílulas de tecnologia sem anúncios e sem repetições precoces.'
     : 'Fio do Dia · Leitura calma, sem anúncios e sem repetições precoces.';
 
-  elementos.btnAlternarModo.hidden = !estadoApp.devDesbloqueado;
+  elementos.btnAlternarModo.hidden = !estadoApp.devDesbloqueado || sessaoProva.ativa;
   if (estadoApp.devDesbloqueado) {
     elementos.iconeAlternarModo.textContent = ehDev ? 'auto_stories' : 'terminal';
     elementos.textoAlternarModo.textContent = ehDev ? 'Modo normal' : 'Modo dev';
@@ -136,7 +180,9 @@ function encerrarAbertura() {
   }
 
   elementos.secaoAbertura.hidden = true;
-  elementos.secaoLeitura.hidden = false;
+  if (!sessaoProva.ativa) {
+    elementos.secaoLeitura.hidden = false;
+  }
 }
 
 function iniciarAbertura() {
@@ -236,6 +282,249 @@ function persistirEstado() {
   }
 }
 
+function limparContagemEspera() {
+  if (intervaloEsperaProva !== null) {
+    window.clearInterval(intervaloEsperaProva);
+    intervaloEsperaProva = null;
+  }
+}
+
+function mostrarAvisoProva(titulo, descricao) {
+  elementos.avisoProvaTitulo.textContent = titulo;
+  elementos.avisoProvaDescricao.textContent = descricao;
+  elementos.avisoProva.hidden = false;
+}
+
+function fecharProvaVoltarLeitura() {
+  limparContagemEspera();
+  sessaoProva.ativa = false;
+  document.body.dataset.tela = 'leitura';
+  elementos.secaoProva.hidden = true;
+  elementos.secaoLeitura.hidden = false;
+  renderizarFio();
+  elementos.btnProximoFio.focus();
+}
+
+function limparPrefixoAlternativa(texto) {
+  return texto.replace(/^[A-D]\)\s*/i, '');
+}
+
+function renderizarDesafioAtual() {
+  const desafio = sessaoProva.desafios[sessaoProva.indice];
+  const total = sessaoProva.desafios.length;
+
+  sessaoProva.respondido = false;
+  elementos.provaEtapa.textContent = `Desafio ${sessaoProva.indice + 1} de ${total}`;
+  elementos.provaAcertos.textContent = `Acertos: ${sessaoProva.acertos}`;
+  elementos.provaPergunta.textContent = desafio.pergunta;
+  elementos.provaFeedback.hidden = true;
+  elementos.btnProximoDesafio.hidden = true;
+  elementos.provaAlternativas.textContent = '';
+
+  desafio.alternativas.forEach((textoAlt, idx) => {
+    const letra = LETRAS_ALTERNATIVAS[idx];
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'btn-alternativa';
+    botao.dataset.letra = letra;
+
+    const spanLetra = document.createElement('span');
+    spanLetra.className = 'alternativa-letra';
+    spanLetra.textContent = letra;
+
+    const spanTexto = document.createElement('span');
+    spanTexto.className = 'alternativa-texto';
+    spanTexto.textContent = limparPrefixoAlternativa(textoAlt);
+
+    botao.append(spanLetra, spanTexto);
+    botao.addEventListener('click', () => aoResponderDesafio(letra));
+    elementos.provaAlternativas.append(botao);
+  });
+}
+
+function aoResponderDesafio(letraEscolhida) {
+  if (sessaoProva.respondido) return;
+  sessaoProva.respondido = true;
+
+  const desafio = sessaoProva.desafios[sessaoProva.indice];
+  const avaliacao = avaliarResposta(desafio, letraEscolhida);
+
+  if (avaliacao.acertou) {
+    sessaoProva.acertos += 1;
+  }
+
+  elementos.provaAcertos.textContent = `Acertos: ${sessaoProva.acertos}`;
+
+  const botoes = elementos.provaAlternativas.querySelectorAll('.btn-alternativa');
+  botoes.forEach((botao) => {
+    botao.disabled = true;
+    const letra = botao.dataset.letra;
+    if (letra === avaliacao.respostaCerta) {
+      botao.classList.add('alternativa-certa');
+      const icone = document.createElement('span');
+      icone.className = 'material-symbols-outlined icone-md';
+      icone.setAttribute('aria-hidden', 'true');
+      icone.textContent = 'check_circle';
+      botao.append(icone);
+    } else if (letra === letraEscolhida && !avaliacao.acertou) {
+      botao.classList.add('alternativa-errada');
+      const icone = document.createElement('span');
+      icone.className = 'material-symbols-outlined icone-md';
+      icone.setAttribute('aria-hidden', 'true');
+      icone.textContent = 'cancel';
+      botao.append(icone);
+    }
+  });
+
+  elementos.provaFeedback.classList.toggle('alerta-destaque', avaliacao.acertou);
+  elementos.provaFeedback.classList.toggle('alerta-erro', !avaliacao.acertou);
+  elementos.provaFeedbackIcone.textContent = avaliacao.acertou ? 'check_circle' : 'cancel';
+  elementos.provaFeedbackTitulo.textContent = avaliacao.acertou
+    ? `Boa! Gabarito: ${avaliacao.respostaCerta}`
+    : `Quase! Gabarito: ${avaliacao.respostaCerta}`;
+  elementos.provaFeedbackExplicacao.textContent = avaliacao.explicacao;
+  elementos.provaFeedback.hidden = false;
+
+  const ehUltimo = sessaoProva.indice >= sessaoProva.desafios.length - 1;
+  elementos.textoProximoDesafio.textContent = ehUltimo
+    ? 'Ver resultado'
+    : `Ir para o desafio ${sessaoProva.indice + 2} de ${sessaoProva.desafios.length}`;
+  elementos.btnProximoDesafio.hidden = false;
+  elementos.btnProximoDesafio.focus();
+}
+
+function concluirProva() {
+  const resultado = avaliarResultadoProva(sessaoProva.acertos, sessaoProva.desafios.length);
+  estadoApp.ultimosDesafiosIds = sessaoProva.desafios.map((d) => d.id);
+  elementos.provaEtapaDesafio.hidden = true;
+
+  if (resultado.aprovado) {
+    estadoApp.devDesbloqueado = true;
+    estadoApp.modoAtual = 'dev';
+    estadoApp.ultimaFalhaProvaEm = null;
+    persistirEstado();
+
+    elementos.provaAprovadoTitulo.textContent = `${resultado.acertos} de ${resultado.total} acertos. Bem-vindo ao thread.do.dia!`;
+    elementos.provaResultadoAprovado.hidden = false;
+    elementos.provaResultadoReprovado.hidden = true;
+    elementos.btnEntrarDev.focus();
+    return;
+  }
+
+  estadoApp.ultimaFalhaProvaEm = Date.now();
+  persistirEstado();
+
+  const idNormal = obterIdAtual(estadoApp.baralhoNormal);
+  const fraseNormal = acervos.normal.mapa.get(idNormal) ?? FRASE_RESERVA;
+
+  elementos.provaReprovadoSelo.textContent = `ACESSO NEGADO (${resultado.acertos} de ${resultado.total})`;
+  elementos.provaFraseNormal.textContent = `“${fraseNormal.texto}” — ${fraseNormal.autor}`;
+  elementos.provaResultadoAprovado.hidden = true;
+  elementos.provaResultadoReprovado.hidden = false;
+
+  const atualizarEspera = () => {
+    const restanteMs = obterTempoEsperaRestanteMs(estadoApp.ultimaFalhaProvaEm);
+    if (restanteMs <= 0) {
+      elementos.provaEsperaTexto.textContent =
+        'Espera encerrada! Você já pode voltar e tentar novamente com outros desafios.';
+      limparContagemEspera();
+      return;
+    }
+    const seg = Math.ceil(restanteMs / 1000);
+    elementos.provaEsperaTexto.textContent = `Nova tentativa (com outros desafios) liberada em ${seg}s.`;
+  };
+
+  atualizarEspera();
+  limparContagemEspera();
+  intervaloEsperaProva = window.setInterval(atualizarEspera, 1000);
+  elementos.btnVoltarNormalPosReprovacao.focus();
+}
+
+function aoClicarProximoDesafio() {
+  if (sessaoProva.indice < sessaoProva.desafios.length - 1) {
+    sessaoProva.indice += 1;
+    renderizarDesafioAtual();
+    return;
+  }
+  concluirProva();
+}
+
+function iniciarProvaIdentidade() {
+  if (!aberturaEncerrada) {
+    encerrarAbertura();
+  }
+
+  const restanteMs = obterTempoEsperaRestanteMs(estadoApp.ultimaFalhaProvaEm);
+  if (restanteMs > 0) {
+    const seg = Math.ceil(restanteMs / 1000);
+    mostrarAvisoProva(
+      'Terminal esfriando...',
+      `Aguarde ${seg}s para tentar a prova de identidade novamente com outros desafios.`
+    );
+    return;
+  }
+
+  const sorteio = sortearDesafios(desafiosValidos, estadoApp.ultimosDesafiosIds);
+  if (!sorteio.ok) {
+    mostrarAvisoProva('Prova temporariamente indisponível', sorteio.motivo);
+    return;
+  }
+
+  elementos.avisoProva.hidden = true;
+  sessaoProva = {
+    ativa: true,
+    desafios: sorteio.desafios,
+    indice: 0,
+    acertos: 0,
+    respondido: false,
+  };
+
+  document.body.dataset.tela = 'prova';
+  elementos.secaoLeitura.hidden = true;
+  elementos.secaoProva.hidden = false;
+  elementos.provaEtapaDesafio.hidden = false;
+  elementos.provaResultadoAprovado.hidden = true;
+  elementos.provaResultadoReprovado.hidden = true;
+  aplicarTemaEMarca();
+  renderizarDesafioAtual();
+}
+
+function aoTocarMarca() {
+  if (estadoApp.devDesbloqueado || sessaoProva.ativa || obterModoAtivo() === 'dev') {
+    return;
+  }
+
+  contagemToques += 1;
+
+  if (timerToques !== null) {
+    window.clearTimeout(timerToques);
+  }
+  timerToques = window.setTimeout(() => {
+    contagemToques = 0;
+  }, JANELA_TOQUES_MS);
+
+  if (contagemToques === TOQUES_PISTA) {
+    elementos.btnMarca.classList.remove('marca-pista');
+    void elementos.btnMarca.offsetWidth;
+    elementos.btnMarca.classList.add('marca-pista');
+    if (timerPista !== null) {
+      window.clearTimeout(timerPista);
+    }
+    timerPista = window.setTimeout(() => {
+      elementos.btnMarca.classList.remove('marca-pista');
+    }, 650);
+  }
+
+  if (contagemToques >= TOQUES_DESBLOQUEIO) {
+    contagemToques = 0;
+    if (timerToques !== null) {
+      window.clearTimeout(timerToques);
+      timerToques = null;
+    }
+    iniciarProvaIdentidade();
+  }
+}
+
 function aoClicarProximoFio() {
   const modo = obterModoAtivo();
   const acervo = acervos[modo];
@@ -255,6 +544,7 @@ function aoClicarProximoFio() {
   }
 
   elementos.painelFimCiclo.hidden = true;
+  elementos.avisoProva.hidden = true;
   estadoApp[chave] = resultado.baralho;
   persistirEstado();
   renderizarFio();
@@ -288,16 +578,16 @@ function definirFormatoDev(formato) {
   renderizarFio();
 }
 
-async function carregarArquivoFrases(caminho) {
+async function carregarJson(caminho, validador) {
   try {
     const resposta = await window.fetch(caminho);
     if (!resposta.ok) {
       return { validos: [], recusados: [], erroGeral: `Erro HTTP ${resposta.status}` };
     }
     const dados = await resposta.json();
-    return validarFrases(dados);
+    return validador(dados);
   } catch {
-    return { validos: [], recusados: [], erroGeral: 'Falha ao carregar o acervo.' };
+    return { validos: [], recusados: [], erroGeral: 'Falha ao carregar o arquivo.' };
   }
 }
 
@@ -330,21 +620,28 @@ async function iniciar() {
   aplicarTemaEMarca();
   iniciarAbertura();
 
-  const [resNormal, resDev] = await Promise.all([
-    carregarArquivoFrases('./data/frases-normal.json'),
-    carregarArquivoFrases('./data/frases-dev.json'),
+  const [resNormal, resDev, resDesafios] = await Promise.all([
+    carregarJson('./data/frases-normal.json', validarFrases),
+    carregarJson('./data/frases-dev.json', validarFrases),
+    carregarJson('./data/desafios.json', validarDesafios),
   ]);
 
   configurarAcervo('normal', resNormal);
   configurarAcervo('dev', resDev);
+  desafiosValidos = resDesafios.validos;
   persistirEstado();
   renderizarFio();
 
+  elementos.btnMarca.addEventListener('click', aoTocarMarca);
   elementos.btnProximoFio.addEventListener('click', aoClicarProximoFio);
   elementos.btnNovoCiclo.addEventListener('click', aoClicarNovoCiclo);
   elementos.btnAlternarModo.addEventListener('click', alternarModo);
   elementos.btnFormatoCommit.addEventListener('click', () => definirFormatoDev('commit'));
   elementos.btnFormatoComentario.addEventListener('click', () => definirFormatoDev('comentario'));
+  elementos.btnVoltarProva.addEventListener('click', fecharProvaVoltarLeitura);
+  elementos.btnProximoDesafio.addEventListener('click', aoClicarProximoDesafio);
+  elementos.btnEntrarDev.addEventListener('click', fecharProvaVoltarLeitura);
+  elementos.btnVoltarNormalPosReprovacao.addEventListener('click', fecharProvaVoltarLeitura);
 }
 
 iniciar();
