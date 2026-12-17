@@ -15,6 +15,20 @@ import {
   avaliarResposta,
   avaliarResultadoProva,
 } from './prova.js';
+import { registrarVisitaDiaria, obterNivelDev } from './sequencia.js';
+import {
+  ehFavorita,
+  alternarFavorita,
+  removerFavorita,
+  listarFavoritasOrdenadas,
+} from './favoritas.js';
+import { interpretarAtalhoDev } from './atalhos.js';
+import {
+  gerarTextoCompartilhamento,
+  desenharCartaoNoCanvas,
+  compartilharTexto,
+  compartilharImagem,
+} from './compartilhar.js';
 
 const DURACAO_ABERTURA_MS = 4000;
 const JANELA_TOQUES_MS = 4000;
@@ -28,6 +42,8 @@ const elementos = {
   btnAlternarModo: document.getElementById('btn-alternar-modo'),
   iconeAlternarModo: document.getElementById('icone-alternar-modo'),
   textoAlternarModo: document.getElementById('texto-alternar-modo'),
+  textoSequencia: document.getElementById('texto-sequencia'),
+  textoNivelDev: document.getElementById('texto-nivel-dev'),
   secaoAbertura: document.getElementById('secao-abertura'),
   cartaoAbertura: document.getElementById('cartao-abertura'),
   iconePeriodo: document.getElementById('icone-periodo'),
@@ -55,12 +71,37 @@ const elementos = {
   fioTexto: document.getElementById('fio-texto'),
   fioAutor: document.getElementById('fio-autor'),
   barraAcoesLeitura: document.getElementById('barra-acoes-leitura'),
+  barraDevExtra: document.getElementById('barra-dev-extra'),
   seletorFormatoDev: document.getElementById('seletor-formato-dev'),
   btnFormatoCommit: document.getElementById('btn-formato-commit'),
   btnFormatoComentario: document.getElementById('btn-formato-comentario'),
+  btnFavoritar: document.getElementById('btn-favoritar'),
+  iconeFavoritar: document.getElementById('icone-favoritar'),
+  textoFavoritar: document.getElementById('texto-favoritar'),
+  btnCompartilhar: document.getElementById('btn-compartilhar'),
+  btnVerFavoritas: document.getElementById('btn-ver-favoritas'),
+  textoVerFavoritas: document.getElementById('texto-ver-favoritas'),
   btnProximoFio: document.getElementById('btn-proximo-fio'),
   textoSeloBaralho: document.getElementById('texto-selo-baralho'),
   rodapeTexto: document.getElementById('rodape-texto'),
+  secaoCompartilhar: document.getElementById('secao-compartilhar'),
+  btnVoltarCompartilhar: document.getElementById('btn-voltar-compartilhar'),
+  avisoCompartilhar: document.getElementById('aviso-compartilhar'),
+  avisoCompartilharIcone: document.getElementById('aviso-compartilhar-icone'),
+  avisoCompartilharTitulo: document.getElementById('aviso-compartilhar-titulo'),
+  avisoCompartilharDescricao: document.getElementById('aviso-compartilhar-descricao'),
+  canvasPrevia: document.getElementById('canvas-previa'),
+  btnCompartilharTexto: document.getElementById('btn-compartilhar-texto'),
+  btnCompartilharImagem: document.getElementById('btn-compartilhar-imagem'),
+  opcoesCompartilharDev: document.getElementById('opcoes-compartilhar-dev'),
+  btnCompartilharComentario: document.getElementById('btn-compartilhar-comentario'),
+  btnCompartilharCommit: document.getElementById('btn-compartilhar-commit'),
+  contadorFavoritas: document.getElementById('contador-favoritas'),
+  listaFavoritas: document.getElementById('lista-favoritas'),
+  favoritasVazio: document.getElementById('favoritas-vazio'),
+  toastFeedback: document.getElementById('toast-feedback'),
+  toastIcone: document.getElementById('toast-icone'),
+  toastMensagem: document.getElementById('toast-mensagem'),
   secaoProva: document.getElementById('secao-prova'),
   btnVoltarProva: document.getElementById('btn-voltar-prova'),
   provaEtapa: document.getElementById('prova-etapa'),
@@ -97,6 +138,8 @@ let contagemToques = 0;
 let timerToques = null;
 let timerPista = null;
 let intervaloEsperaProva = null;
+let timerToast = null;
+const timersBotoes = new WeakMap();
 
 let sessaoProva = {
   ativa: false,
@@ -139,12 +182,19 @@ function aplicarTemaEMarca() {
     elementos.textoAlternarModo.textContent = ehDev ? 'Modo normal' : 'Modo dev';
   }
 
-  elementos.seletorFormatoDev.hidden = !ehDev;
-  elementos.barraAcoesLeitura.classList.toggle('somente-proximo', !ehDev);
+  elementos.barraDevExtra.hidden = !ehDev;
 
   const formato = normalizarFormatoDev(estadoApp.formatoDev);
   elementos.btnFormatoCommit.setAttribute('aria-pressed', String(formato === 'commit'));
   elementos.btnFormatoComentario.setAttribute('aria-pressed', String(formato === 'comentario'));
+
+  const dias = estadoApp.sequencia?.atual || 1;
+  elementos.textoSequencia.textContent =
+    dias === 1 ? 'Sequência: 1 dia' : `Sequência: ${dias} dias`;
+  const nivel = obterNivelDev(estadoApp.sequencia?.maior || dias);
+  elementos.textoNivelDev.hidden = !ehDev;
+  elementos.textoNivelDev.textContent = `· Nível: ${nivel.nome}`;
+  elementos.textoVerFavoritas.textContent = `Favoritas (${estadoApp.favoritas.length})`;
 }
 
 function atualizarAbertura() {
@@ -234,6 +284,7 @@ function renderizarFio() {
     elementos.fioContagem.textContent = 'Fio de reserva';
     elementos.textoSeloBaralho.textContent = 'Modo de reserva';
     elementos.fioCategoriaTexto.textContent = FRASE_RESERVA.categoria;
+    atualizarBotaoFavoritar(null, modo);
 
     if (ehDev) {
       const formatado = formatarFioDev(FRASE_RESERVA, estadoApp.formatoDev);
@@ -260,6 +311,7 @@ function renderizarFio() {
   elementos.fioContagem.textContent = `Fio ${progresso.vistas} de ${progresso.total} · ${textoRestantes}`;
   elementos.textoSeloBaralho.textContent = `${progresso.vistas}/${progresso.total} · ${textoRestantes}`;
   elementos.fioCategoriaTexto.textContent = frase.categoria;
+  atualizarBotaoFavoritar(frase.id, modo);
 
   if (ehDev) {
     const formatado = formatarFioDev(frase, estadoApp.formatoDev);
@@ -271,6 +323,275 @@ function renderizarFio() {
     elementos.fioDevPrefixo.hidden = true;
     elementos.fioTexto.textContent = `“${frase.texto}”`;
     elementos.fioAutor.textContent = `— ${frase.autor}`;
+  }
+}
+
+function atualizarBotaoFavoritar(fraseId, modo) {
+  const ativa = Boolean(fraseId) && ehFavorita(estadoApp.favoritas, fraseId, modo);
+  elementos.btnFavoritar.disabled = !fraseId;
+  elementos.btnFavoritar.setAttribute('aria-pressed', String(ativa));
+  elementos.btnFavoritar.classList.toggle('btn-favorito-ativo', ativa);
+  elementos.iconeFavoritar.textContent = ativa ? 'bookmark' : 'bookmark_add';
+  elementos.textoFavoritar.textContent = ativa ? 'Favoritada' : 'Favoritar';
+}
+
+function aoClicarFavoritar() {
+  const modo = obterModoAtivo();
+  const acervo = acervos[modo];
+  if (acervo.usandoReserva) return;
+
+  const idAtual = obterIdAtual(estadoApp[obterChaveBaralho(modo)]);
+  if (!idAtual) return;
+
+  const res = alternarFavorita(estadoApp.favoritas, idAtual, modo);
+  estadoApp.favoritas = res.favoritas;
+  persistirEstado();
+  renderizarFio();
+}
+
+function obterFraseAtual() {
+  const modo = obterModoAtivo();
+  const acervo = acervos[modo];
+  if (acervo.usandoReserva) return FRASE_RESERVA;
+  const idAtual = obterIdAtual(estadoApp[obterChaveBaralho(modo)]);
+  return acervo.mapa.get(idAtual) ?? FRASE_RESERVA;
+}
+
+function mostrarToast(mensagem, erro = false) {
+  elementos.toastFeedback.classList.toggle('toast-erro', erro);
+  elementos.toastIcone.textContent = erro ? 'warning' : 'check_circle';
+  elementos.toastMensagem.textContent = mensagem;
+  elementos.toastFeedback.hidden = false;
+
+  if (timerToast !== null) {
+    window.clearTimeout(timerToast);
+  }
+  timerToast = window.setTimeout(() => {
+    elementos.toastFeedback.hidden = true;
+    timerToast = null;
+  }, 3500);
+}
+
+function confirmarBotao(botao, rotuloTemporario) {
+  if (!botao) return;
+  const iconeEl = botao.querySelector('.material-symbols-outlined');
+  const textoEl = botao.querySelector('span:not(.material-symbols-outlined)');
+  if (!textoEl) return;
+
+  if (!botao.dataset.rotuloOriginal) {
+    botao.dataset.rotuloOriginal = textoEl.textContent;
+  }
+  if (iconeEl && !botao.dataset.iconeOriginal) {
+    botao.dataset.iconeOriginal = iconeEl.textContent;
+  }
+
+  const timerAnterior = timersBotoes.get(botao);
+  if (timerAnterior) {
+    window.clearTimeout(timerAnterior);
+  }
+
+  botao.classList.add('btn-feedback-ok');
+  if (iconeEl) iconeEl.textContent = 'check_circle';
+  textoEl.textContent = rotuloTemporario;
+
+  const novoTimer = window.setTimeout(() => {
+    botao.classList.remove('btn-feedback-ok');
+    if (iconeEl && botao.dataset.iconeOriginal) {
+      iconeEl.textContent = botao.dataset.iconeOriginal;
+    }
+    if (botao.dataset.rotuloOriginal) {
+      textoEl.textContent = botao.dataset.rotuloOriginal;
+    }
+    timersBotoes.delete(botao);
+  }, 1800);
+
+  timersBotoes.set(botao, novoTimer);
+}
+
+function mostrarAvisoCompartilhar(titulo, descricao, erro = false) {
+  elementos.avisoCompartilhar.classList.toggle('alerta-destaque', !erro);
+  elementos.avisoCompartilhar.classList.toggle('alerta-erro', erro);
+  elementos.avisoCompartilharIcone.textContent = erro ? 'warning' : 'check_circle';
+  elementos.avisoCompartilharTitulo.textContent = titulo;
+  elementos.avisoCompartilharDescricao.textContent = descricao;
+  elementos.avisoCompartilhar.hidden = false;
+  mostrarToast(descricao, erro);
+}
+
+function renderizarListaFavoritas() {
+  const ordenadas = listarFavoritasOrdenadas(estadoApp.favoritas);
+  const qtd = ordenadas.length;
+  elementos.contadorFavoritas.textContent = qtd === 1 ? '1 salva' : `${qtd} salvas`;
+  elementos.textoVerFavoritas.textContent = `Favoritas (${qtd})`;
+  elementos.listaFavoritas.textContent = '';
+
+  if (qtd === 0) {
+    elementos.favoritasVazio.hidden = false;
+    return;
+  }
+
+  elementos.favoritasVazio.hidden = true;
+
+  ordenadas.forEach((item) => {
+    const acervoOrigem = acervos[item.modo];
+    const frase = acervoOrigem?.mapa.get(item.fraseId);
+    if (!frase) return;
+
+    const li = document.createElement('li');
+    li.className = 'item-favorita';
+
+    const corpo = document.createElement('div');
+    corpo.className = 'item-favorita-corpo';
+
+    const pTexto = document.createElement('p');
+    pTexto.className = item.modo === 'dev' ? 'item-favorita-texto texto-dev' : 'item-favorita-texto';
+    pTexto.textContent = item.modo === 'dev' ? `"${frase.texto}"` : `“${frase.texto}”`;
+
+    const meta = document.createElement('span');
+    meta.className = item.modo === 'dev' ? 'item-favorita-meta meta-dev' : 'item-favorita-meta';
+
+    const iconeModo = document.createElement('span');
+    iconeModo.className = 'material-symbols-outlined icone-sm';
+    iconeModo.setAttribute('aria-hidden', 'true');
+    iconeModo.textContent = item.modo === 'dev' ? 'terminal' : 'auto_stories';
+
+    const rotuloModo = document.createElement('span');
+    rotuloModo.textContent = item.modo === 'dev' ? 'Modo dev · thread.do.dia' : 'Modo normal';
+
+    meta.append(iconeModo, rotuloModo);
+    corpo.append(pTexto, meta);
+
+    const btnRemover = document.createElement('button');
+    btnRemover.type = 'button';
+    btnRemover.className = 'btn-remover-favorita';
+    btnRemover.setAttribute('aria-label', 'Remover frase das favoritas');
+
+    const iconeRemover = document.createElement('span');
+    iconeRemover.className = 'material-symbols-outlined icone-md';
+    iconeRemover.setAttribute('aria-hidden', 'true');
+    iconeRemover.textContent = 'bookmark_remove';
+
+    btnRemover.append(iconeRemover);
+    btnRemover.addEventListener('click', () => {
+      estadoApp.favoritas = removerFavorita(estadoApp.favoritas, item.fraseId, item.modo);
+      persistirEstado();
+      renderizarListaFavoritas();
+      renderizarFio();
+    });
+
+    li.append(corpo, btnRemover);
+    elementos.listaFavoritas.append(li);
+  });
+}
+
+function atualizarPreviaCanvas() {
+  const modo = obterModoAtivo();
+  const frase = obterFraseAtual();
+  try {
+    desenharCartaoNoCanvas(elementos.canvasPrevia, frase, modo, estadoApp.formatoDev);
+  } catch {
+    // fallback será acionado caso o usuário tente compartilhar a imagem
+  }
+}
+
+function abrirTelaCompartilhar() {
+  if (!aberturaEncerrada) {
+    encerrarAbertura();
+  }
+  document.body.dataset.tela = 'compartilhar';
+  elementos.secaoLeitura.hidden = true;
+  elementos.secaoProva.hidden = true;
+  elementos.secaoCompartilhar.hidden = false;
+  elementos.avisoCompartilhar.hidden = true;
+  elementos.opcoesCompartilharDev.hidden = obterModoAtivo() !== 'dev';
+
+  atualizarPreviaCanvas();
+  renderizarListaFavoritas();
+  elementos.btnVoltarCompartilhar.focus();
+}
+
+function fecharTelaCompartilhar() {
+  document.body.dataset.tela = 'leitura';
+  elementos.secaoCompartilhar.hidden = true;
+  elementos.secaoLeitura.hidden = false;
+  renderizarFio();
+  elementos.btnProximoFio.focus();
+}
+
+async function executarCompartilhamentoTexto(formato = 'texto', botaoOrigem = null) {
+  const modo = obterModoAtivo();
+  const frase = obterFraseAtual();
+  const texto = gerarTextoCompartilhamento(frase, modo, formato);
+  const res = await compartilharTexto(texto);
+  if (res.metodo === 'cancelado') return;
+  if (res.ok) {
+    confirmarBotao(botaoOrigem, res.metodo === 'copia' ? 'Copiado!' : 'Compartilhado!');
+  }
+  mostrarAvisoCompartilhar(
+    res.ok ? 'Pronto para compartilhar' : 'Não foi possível compartilhar',
+    res.mensagem,
+    !res.ok
+  );
+}
+
+async function executarCompartilhamentoImagem(botaoOrigem = null) {
+  const modo = obterModoAtivo();
+  const frase = obterFraseAtual();
+  const formato = modo === 'dev' ? estadoApp.formatoDev : 'texto';
+  const textoFallback = gerarTextoCompartilhamento(frase, modo, formato);
+  const nomeArquivo = modo === 'dev' ? 'thread-do-dia.png' : 'fio-do-dia.png';
+
+  try {
+    desenharCartaoNoCanvas(elementos.canvasPrevia, frase, modo, estadoApp.formatoDev);
+  } catch {
+    const resTexto = await compartilharTexto(textoFallback);
+    mostrarAvisoCompartilhar(
+      'Imagem indisponível — enviado em texto',
+      `Não foi possível gerar a imagem agora. ${resTexto.mensagem}`,
+      !resTexto.ok
+    );
+    return;
+  }
+
+  const res = await compartilharImagem(elementos.canvasPrevia, textoFallback, nomeArquivo);
+  if (res.metodo === 'cancelado') return;
+  if (res.ok) {
+    const rotulo =
+      res.metodo === 'download-png'
+        ? 'Imagem baixada!'
+        : res.metodo === 'nativo-imagem'
+          ? 'Compartilhada!'
+          : 'Texto copiado!';
+    confirmarBotao(botaoOrigem, rotulo);
+  }
+  mostrarAvisoCompartilhar(
+    res.metodo === 'fallback-texto' ? 'Fallback para texto' : 'Imagem pronta!',
+    res.mensagem,
+    !res.ok
+  );
+}
+
+function aoPressionarTeclaGlobal(evento) {
+  if (document.body.dataset.tela === 'compartilhar' && evento.key === 'Escape') {
+    evento.preventDefault();
+    fecharTelaCompartilhar();
+    return;
+  }
+
+  const acao = interpretarAtalhoDev(evento, {
+    modo: obterModoAtivo(),
+    tela: document.body.dataset.tela || 'leitura',
+    aberturaEncerrada,
+  });
+  if (!acao) return;
+
+  evento.preventDefault();
+  if (acao === 'proximo') {
+    aoClicarProximoFio();
+  } else if (acao === 'favoritar') {
+    aoClicarFavoritar();
+  } else if (acao === 'compartilhar') {
+    abrirTelaCompartilhar();
   }
 }
 
@@ -570,6 +891,10 @@ function alternarModo() {
   elementos.avisoProva.hidden = true;
   persistirEstado();
   renderizarFio();
+  if (document.body.dataset.tela === 'compartilhar') {
+    elementos.opcoesCompartilharDev.hidden = obterModoAtivo() !== 'dev';
+    atualizarPreviaCanvas();
+  }
 }
 
 function definirFormatoDev(formato) {
@@ -608,6 +933,7 @@ async function iniciar() {
   const storage = obterStorageSeguro();
   const carregado = carregarEstado(storage);
   estadoApp = carregado.estado;
+  estadoApp.sequencia = registrarVisitaDiaria(estadoApp.sequencia);
 
   if (!estadoApp.devDesbloqueado) {
     estadoApp.modoAtual = 'normal';
@@ -633,6 +959,22 @@ async function iniciar() {
   renderizarFio();
 
   elementos.btnMarca.addEventListener('click', aoTocarMarca);
+  elementos.btnFavoritar.addEventListener('click', aoClicarFavoritar);
+  elementos.btnCompartilhar.addEventListener('click', abrirTelaCompartilhar);
+  elementos.btnVerFavoritas.addEventListener('click', abrirTelaCompartilhar);
+  elementos.btnVoltarCompartilhar.addEventListener('click', fecharTelaCompartilhar);
+  elementos.btnCompartilharTexto.addEventListener('click', () =>
+    executarCompartilhamentoTexto('texto', elementos.btnCompartilharTexto)
+  );
+  elementos.btnCompartilharImagem.addEventListener('click', () =>
+    executarCompartilhamentoImagem(elementos.btnCompartilharImagem)
+  );
+  elementos.btnCompartilharComentario.addEventListener('click', () =>
+    executarCompartilhamentoTexto('comentario', elementos.btnCompartilharComentario)
+  );
+  elementos.btnCompartilharCommit.addEventListener('click', () =>
+    executarCompartilhamentoTexto('commit', elementos.btnCompartilharCommit)
+  );
   elementos.btnProximoFio.addEventListener('click', aoClicarProximoFio);
   elementos.btnNovoCiclo.addEventListener('click', aoClicarNovoCiclo);
   elementos.btnAlternarModo.addEventListener('click', alternarModo);
@@ -642,6 +984,7 @@ async function iniciar() {
   elementos.btnProximoDesafio.addEventListener('click', aoClicarProximoDesafio);
   elementos.btnEntrarDev.addEventListener('click', fecharProvaVoltarLeitura);
   elementos.btnVoltarNormalPosReprovacao.addEventListener('click', fecharProvaVoltarLeitura);
+  document.addEventListener('keydown', aoPressionarTeclaGlobal);
 }
 
 iniciar();

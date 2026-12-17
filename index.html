@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="./css/tokens.css" />
     <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/tema-dev.css" />
+    <link rel="stylesheet" href="./css/engajamento.css" />
   </head>
   <body data-modo="normal" data-tela="leitura">
     <div class="pagina">
@@ -34,6 +35,14 @@
         </button>
 
         <div class="topo-controles">
+          <div class="selo-sequencia" id="selo-sequencia" aria-live="polite">
+            <span class="material-symbols-outlined icone-sm icone-fogo" aria-hidden="true"
+              >local_fire_department</span
+            >
+            <span id="texto-sequencia">Sequência: 1 dia</span>
+            <span id="texto-nivel-dev" class="nivel-dev-texto" hidden>· Nível: Estagiário</span>
+          </div>
+
           <div class="selo-progresso" id="selo-baralho" aria-live="polite">
             <span class="material-symbols-outlined icone-sm" aria-hidden="true">auto_stories</span>
             <span id="texto-selo-baralho">Carregando baralho...</span>
@@ -200,13 +209,42 @@
             </figure>
           </article>
 
-          <div id="barra-acoes-leitura" class="barra-acoes-leitura somente-proximo">
+          <!-- Barra de ações da leitura -->
+          <div id="barra-acoes-leitura" class="barra-acoes-leitura">
+            <div class="acoes-secundarias">
+              <button id="btn-favoritar" type="button" class="btn btn-secundario" aria-pressed="false">
+                <span id="icone-favoritar" class="material-symbols-outlined icone-md" aria-hidden="true"
+                  >bookmark_add</span
+                >
+                <span id="texto-favoritar">Favoritar</span>
+              </button>
+
+              <button id="btn-compartilhar" type="button" class="btn btn-secundario">
+                <span class="material-symbols-outlined icone-md" aria-hidden="true">share</span>
+                <span>Compartilhar</span>
+              </button>
+
+              <button id="btn-ver-favoritas" type="button" class="btn-sutil">
+                <span class="material-symbols-outlined icone-sm" aria-hidden="true">bookmarks</span>
+                <span id="texto-ver-favoritas">Favoritas (0)</span>
+              </button>
+            </div>
+
+            <button id="btn-proximo-fio" type="button" class="btn btn-primario">
+              <span>Próximo fio</span>
+              <span class="material-symbols-outlined icone-md" aria-hidden="true"
+                >arrow_forward</span
+              >
+            </button>
+          </div>
+
+          <!-- Controles extras exclusivos do modo dev (formato + dica de atalhos) -->
+          <div id="barra-dev-extra" class="barra-dev-extra" hidden>
             <div
               id="seletor-formato-dev"
               class="seletor-formato-dev"
               role="group"
               aria-label="Formato da frase no modo dev"
-              hidden
             >
               <button
                 id="btn-formato-commit"
@@ -228,12 +266,105 @@
               </button>
             </div>
 
-            <button id="btn-proximo-fio" type="button" class="btn btn-primario">
-              <span>Próximo fio</span>
-              <span class="material-symbols-outlined icone-md" aria-hidden="true"
-                >arrow_forward</span
-              >
+            <p class="dica-atalhos">
+              Atalhos: <kbd class="tecla-atalho">N</kbd> próximo ·
+              <kbd class="tecla-atalho">F</kbd> favoritar ·
+              <kbd class="tecla-atalho">S</kbd> compartilhar
+            </p>
+          </div>
+        </section>
+
+        <!-- Tela Compartilhar e favoritas -->
+        <section
+          id="secao-compartilhar"
+          class="compartilhar"
+          hidden
+          aria-label="Compartilhar e favoritas"
+        >
+          <div class="compartilhar-topo">
+            <button id="btn-voltar-compartilhar" type="button" class="btn btn-secundario">
+              <span class="material-symbols-outlined icone-md" aria-hidden="true">arrow_back</span>
+              <span>Voltar ao Fio do Dia</span>
             </button>
+            <h2 class="compartilhar-titulo">Compartilhar e favoritas</h2>
+          </div>
+
+          <div id="aviso-compartilhar" class="alerta alerta-destaque" role="status" aria-live="polite" hidden>
+            <span id="aviso-compartilhar-icone" class="material-symbols-outlined icone-md alerta-icone" aria-hidden="true"
+              >check_circle</span
+            >
+            <div class="alerta-texto">
+              <strong id="aviso-compartilhar-titulo" class="alerta-titulo"></strong>
+              <p id="aviso-compartilhar-descricao" class="alerta-descricao"></p>
+            </div>
+          </div>
+
+          <div class="compartilhar-grade">
+            <!-- Coluna esquerda: Compartilhar + Prévia Canvas -->
+            <div class="coluna-painel">
+              <h3 class="subtitulo-painel">Compartilhar este fio</h3>
+
+              <article class="cartao-previa">
+                <span class="previa-rotulo">Prévia da imagem no visual do modo atual</span>
+                <canvas
+                  id="canvas-previa"
+                  class="canvas-previa"
+                  width="1080"
+                  height="1080"
+                  aria-label="Prévia da imagem pronta para compartilhamento"
+                ></canvas>
+              </article>
+
+              <div class="grade-botoes-share">
+                <button id="btn-compartilhar-texto" type="button" class="btn btn-primario">
+                  <span class="material-symbols-outlined icone-md" aria-hidden="true">content_copy</span>
+                  <span>Compartilhar texto</span>
+                </button>
+
+                <button id="btn-compartilhar-imagem" type="button" class="btn btn-secundario">
+                  <span class="material-symbols-outlined icone-md" aria-hidden="true">image</span>
+                  <span>Compartilhar imagem</span>
+                </button>
+              </div>
+
+              <div id="opcoes-compartilhar-dev" class="grade-botoes-share" hidden>
+                <button
+                  id="btn-compartilhar-comentario"
+                  type="button"
+                  class="btn btn-secundario btn-dev-share"
+                >
+                  <span class="material-symbols-outlined icone-sm" aria-hidden="true">code</span>
+                  <span>Comentário de código</span>
+                </button>
+
+                <button
+                  id="btn-compartilhar-commit"
+                  type="button"
+                  class="btn btn-secundario btn-dev-share"
+                >
+                  <span class="material-symbols-outlined icone-sm" aria-hidden="true">terminal</span>
+                  <span>Mensagem de commit</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Coluna direita: Lista única de favoritas -->
+            <div class="coluna-painel">
+              <div class="cabecalho-favoritas">
+                <h3 class="subtitulo-painel">Suas favoritas</h3>
+                <span id="contador-favoritas" class="contador-favoritas">0 salvas</span>
+              </div>
+
+              <ul id="lista-favoritas" class="lista-favoritas" aria-label="Lista de frases favoritas"></ul>
+
+              <div id="favoritas-vazio" class="favoritas-vazio" hidden>
+                <span class="material-symbols-outlined icone-lg" aria-hidden="true">bookmark_border</span>
+                <p class="favoritas-vazio-titulo">Nenhuma favorita ainda</p>
+                <p class="favoritas-vazio-descricao">
+                  Quando um fio chamar sua atenção, toque em Favoritar para guardá-lo aqui.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -337,6 +468,13 @@
           Fio do Dia · Leitura calma, sem anúncios e sem repetições precoces.
         </p>
       </footer>
+    </div>
+
+    <div id="toast-feedback" class="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-icone" class="material-symbols-outlined icone-md" aria-hidden="true"
+        >check_circle</span
+      >
+      <span id="toast-mensagem" class="toast-mensagem"></span>
     </div>
 
     <script type="module" src="./js/app.js"></script>
