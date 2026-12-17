@@ -1,0 +1,2192 @@
+[
+  {
+    "id": "norm-001",
+    "texto": "Um passo pequeno dado hoje vale mais do que o plano perfeito guardado para segunda-feira.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-002",
+    "texto": "Começar devagar não atrasa ninguém; o que atrasa é esperar o dia ideal que nunca chega.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-003",
+    "texto": "Todo grande hábito já foi uma tentativa tímida numa manhã comum.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-004",
+    "texto": "Você não precisa enxergar a escada inteira para subir o primeiro degrau.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-005",
+    "texto": "O dia melhora quando a gente troca a pressa por um primeiro gesto bem feito.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-006",
+    "texto": "Recomeçar é só provar que você aprendeu o caminho e agora volta mais leve.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-007",
+    "texto": "Antes de resolver o mês inteiro, cuide bem dos próximos quinze minutos.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-008",
+    "texto": "A página em branco não cobra perfeição; ela só pede a primeira linha.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-009",
+    "texto": "Quem começa com o que tem descobre no caminho o que ainda precisa aprender.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-010",
+    "texto": "Um bom café e uma intenção clara já mudam o ritmo da manhã.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-011",
+    "texto": "Não subestime a força de simplesmente aparecer e fazer a sua parte hoje.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-012",
+    "texto": "Cada manhã devolve o fio da conversa para você escrever o próximo capítulo.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-013",
+    "texto": "O primeiro rascunho serve para existir; o capricho vem logo depois.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-014",
+    "texto": "Abrir a janela e respirar fundo também conta como começar bem.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-015",
+    "texto": "Entre pensar demais e testar pequeno, quase sempre testar pequeno ensina mais.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-016",
+    "texto": "O melhor momento para plantar a ideia foi ontem; o segundo melhor é agora mesmo.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-017",
+    "texto": "Comece pelo que depende só de você hoje.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-018",
+    "texto": "A coragem costuma chegar cinco minutos depois que você já começou.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-019",
+    "texto": "Trocar o peso do \"tenho que\" pela leveza do \"vou experimentar\" destrava quase tudo.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-020",
+    "texto": "Todo projeto bonito começou parecendo simples demais para dar certo.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-021",
+    "texto": "Um começo imperfeito já está na frente de uma intenção adiada.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-022",
+    "texto": "Hoje é um ótimo dia para tirar um pequeno plano da gaveta.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-023",
+    "texto": "Não espere estar pronto para dar o passo que vai te preparar.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-024",
+    "texto": "A primeira hora do dia não define tudo, mas ajuda a escolher o tom.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-025",
+    "texto": "Quando a tarefa parece gigante, divida até o primeiro pedaço caber na palma da mão.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-026",
+    "texto": "Recomeçar sem culpa é uma das formas mais elegantes de maturidade.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-027",
+    "texto": "Todo caminho longo fica mais amigável quando a gente celebra o quilômetro um.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-028",
+    "texto": "A vontade costuma aparecer depois do movimento, raramente antes dele.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-029",
+    "texto": "Se ontem pesou, hoje você pode carregar só o que realmente serve.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-030",
+    "texto": "Pequenas escolhas pela manhã constroem noites muito mais tranquilas.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-031",
+    "texto": "Não precisa mudar a vida inteira hoje; basta melhorar um detalhe real.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-032",
+    "texto": "O segredo de terminar quase sempre mora em não complicar o começo.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-033",
+    "texto": "A clareza nasce enquanto você caminha, não enquanto fica parado imaginando o mapa.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-034",
+    "texto": "Dê a si mesmo o direito de ser iniciante sem pedir desculpas por isso.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-035",
+    "texto": "Um novo dia não apaga o passado, mas oferece tinta fresca para o presente.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-036",
+    "texto": "Se a porta principal não abriu ainda, experimente bater na janela da curiosidade.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-037",
+    "texto": "Começar com calma é um atalho disfarçado de paciência.",
+    "autor": "Fio do Dia",
+    "categoria": "Começo"
+  },
+  {
+    "id": "norm-038",
+    "texto": "Nem todo problema pede uma reunião séria; alguns se resolvem depois de um copo de água.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-039",
+    "texto": "Rir de um tropeço pequeno economiza horas de mau humor.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-040",
+    "texto": "A vida fica mais espaçosa quando a gente para de carregar preocupações que nem são nossas.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-041",
+    "texto": "Seriedade demais às vezes só esconde o medo de errar em público.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-042",
+    "texto": "Leveza não é falta de compromisso; é fazer com cuidado sem se esmagar no processo.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-043",
+    "texto": "Você não precisa vencer todas as discussões para ter um bom dia.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-044",
+    "texto": "Soltar o controle do que não depende de você devolve energia para o que depende.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-045",
+    "texto": "Um sorriso sincero muda o clima da sala antes mesmo da primeira palavra.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-046",
+    "texto": "Nem tudo precisa virar lição de vida; algumas coisas são só um momento bom para curtir.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-047",
+    "texto": "Descansar a mente de vez em quando faz os problemas encolherem ao tamanho real.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-048",
+    "texto": "A pressa raramente melhora o sabor de qualquer coisa.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-049",
+    "texto": "Quando a cabeça barulha demais, dê uma volta curta e deixe o vento organizar as ideias.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-050",
+    "texto": "Errar o caminho de vez em quando apresenta paisagens que o mapa não mostrava.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-051",
+    "texto": "A gente se cobra como se estivesse ao vivo no estádio, quando quase ninguém está olhando.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-052",
+    "texto": "Bom humor é um jeito gentil de lembrar que quase tudo passa.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-053",
+    "texto": "Faça o seu melhor hoje e deixe o resto para a versão descansada de amanhã.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-054",
+    "texto": "Perfeição pesa; capricho com leveza vai muito mais longe.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-055",
+    "texto": "Às vezes a resposta mais sábia do dia é um simples \"agora não\".",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-056",
+    "texto": "Quem aprende a rir dos próprios planos improvisados sofre bem menos com imprevistos.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-057",
+    "texto": "O céu continua bonito mesmo nos dias em que a agenda está cheia.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-058",
+    "texto": "Tirar o peso dos ombros começa por perceber que você não precisa agradar todo mundo.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-059",
+    "texto": "A calma é contagiosa quando alguém decide não entrar no ritmo da correria.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-060",
+    "texto": "Um elogio inesperado custa segundos e ilumina a tarde inteira de alguém.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-061",
+    "texto": "Se não vai importar daqui a cinco anos, não merece roubar cinco horas da sua paz hoje.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-062",
+    "texto": "A simplicidade costuma ser o luxo que a gente só descobre depois de complicar tudo.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-063",
+    "texto": "Tudo fica menos assustador quando você conta a história com um pouco de humor.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-064",
+    "texto": "Deixar ir o que já cumpriu seu papel abre espaço para surpresas melhores.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-065",
+    "texto": "Ninguém precisa dar conta de tudo o tempo inteiro para ter valor.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-066",
+    "texto": "Olhar pela janela por dois minutos é um reinício gratuito para a mente.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-067",
+    "texto": "A vida raramente segue o roteiro, mas quase sempre entrega boas cenas improvisadas.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-068",
+    "texto": "Trate a si mesmo com a mesma paciência que você oferece a um amigo querido.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-069",
+    "texto": "Um dia comum bem vivido vale ouro.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-070",
+    "texto": "Menos cobrança silenciosa e mais prazer nas pequenas vitórias de hoje.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-071",
+    "texto": "O humor inteligente não diminui ninguém; ele aproxima todo mundo.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-072",
+    "texto": "Se hoje só der para fazer o básico bem feito, já foi um excelente dia.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-073",
+    "texto": "Alegria pequena também conta no saldo da semana.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-074",
+    "texto": "Descomplicar é uma forma prática de cuidar da própria saúde mental.",
+    "autor": "Fio do Dia",
+    "categoria": "Leveza"
+  },
+  {
+    "id": "norm-075",
+    "texto": "Fazer uma coisa de cada vez parece lento até você perceber que termina o dobro.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-076",
+    "texto": "Atenção é o bem mais caro do seu dia; escolha com carinho onde investir.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-077",
+    "texto": "Silenciar notificações por meia hora é quase um superpoder nos dias de hoje.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-078",
+    "texto": "Quem tenta abraçar dez prioridades acaba soltando todas no meio do caminho.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-079",
+    "texto": "Clareza sobre o que não fazer hoje vale tanto quanto a lista do que fazer.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-080",
+    "texto": "Vinte minutos de foco inteiro rendem mais do que duas horas cheias de interrupções.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-081",
+    "texto": "Quando tudo parece urgente, respire e escolha a única coisa que realmente destrava o dia.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-082",
+    "texto": "A mesa organizada ajuda a mente a encontrar o fio da meada mais rápido.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-083",
+    "texto": "Dizer não para o acessório é o jeito mais honesto de dizer sim para o essencial.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-084",
+    "texto": "Foco não é rigidez; é carinho suficiente por uma tarefa para estar presente nela.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-085",
+    "texto": "Anote a ideia paralela num papel e volte para o que você estava fazendo.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-086",
+    "texto": "Fechar abas abertas na tela costuma fechar abas abertas na cabeça também.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-087",
+    "texto": "O progresso real raramente faz barulho; ele acontece em blocos tranquilos de atenção.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-088",
+    "texto": "Concluir uma tarefa pequena limpa o horizonte para encarar a grande.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-089",
+    "texto": "Distração disfarçada de pesquisa ainda é distração.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-090",
+    "texto": "Escolha três entregas sinceras para o dia em vez de uma lista infinita que só gera culpa.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-091",
+    "texto": "Estar inteiro onde você está transforma qualquer conversa e qualquer trabalho.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-092",
+    "texto": "Antes de abrir mais um projeto, pergunte qual você pode finalizar esta semana.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-093",
+    "texto": "A qualidade da sua atenção define a qualidade da sua lembrança.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-094",
+    "texto": "Trocar de tarefa a cada dois minutos cansa a mente sem mover o ponteiro.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-095",
+    "texto": "Um limite de tempo gentil ajuda a sair do rascunho e chegar ao ponto final.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-096",
+    "texto": "Saber aonde quer chegar evita gastar energia correndo em círculos.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-097",
+    "texto": "O simples bem acabado sempre supera o complexo deixado pela metade.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-098",
+    "texto": "Proteger seu horário de concentração é respeitar o seu próprio trabalho.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-099",
+    "texto": "A pressa faz você correr; o foco faz você chegar.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-100",
+    "texto": "Quando a mente dispersar, traga-a de volta sem brigar com ela.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-101",
+    "texto": "Ler com calma uma página ensina mais do que passar os olhos por vinte.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-102",
+    "texto": "Menos ruído ao redor, mais nitidez por dentro.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-103",
+    "texto": "Cada \"depois eu vejo\" bem escolhido protege o que importa agora.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-104",
+    "texto": "Terminar o que você começou dá uma paz que começar algo novo raramente dá.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-105",
+    "texto": "A direção certa em ritmo tranquilo ganha da velocidade na direção errada.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-106",
+    "texto": "Reserve um pedaço do dia para criar antes de responder às demandas do mundo.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-107",
+    "texto": "Foco é lembrar do porquê quando o cansaço tenta te convencer a parar.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-108",
+    "texto": "Um objetivo claro transforma esforço solto em construção.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-109",
+    "texto": "Olhe para a tarefa da frente, não para a montanha inteira.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-110",
+    "texto": "Atenção plena é o elogio mais raro que você pode dar a alguém hoje.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-111",
+    "texto": "Simplificar a rotina libera espaço para o que realmente merece brilho.",
+    "autor": "Fio do Dia",
+    "categoria": "Foco"
+  },
+  {
+    "id": "norm-112",
+    "texto": "Coragem raramente é ausência de frio na barriga; é caminhar junto com ele.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-113",
+    "texto": "Perguntar o que você não entendeu economiza meses de dúvida silenciosa.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-114",
+    "texto": "Mostrar seu trabalho ainda imperfeito exige mais bravura do que criticar da plateia.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-115",
+    "texto": "Mudar de ideia diante de um fato novo é sinal de inteligência, não de fraqueza.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-116",
+    "texto": "Toda conversa difícil adiada costuma crescer no escuro.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-117",
+    "texto": "Assumir um erro com serenidade conquista mais respeito do que inventar desculpas.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-118",
+    "texto": "Às vezes o gesto mais corajoso do dia é pedir ajuda sem rodeios.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-119",
+    "texto": "Sair do automático já é uma pequena revolução diária.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-120",
+    "texto": "Você já atravessou dias que pareciam impossíveis e ainda está aqui.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-121",
+    "texto": "Tentar de novo depois de um \"não\" mostra que o seu propósito é maior que o susto.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-122",
+    "texto": "Defender um limite saudável com educação é um ato de coragem silenciosa.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-123",
+    "texto": "O medo costuma exagerar o tamanho do obstáculo para te manter na zona conhecida.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-124",
+    "texto": "Dar o primeiro passo em território novo transforma estranhos em aliados.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-125",
+    "texto": "Dizer \"eu não sei, mas vou descobrir\" abre mais portas do que fingir certeza.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-126",
+    "texto": "A dúvida faz parte do caminho de quem está crescendo de verdade.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-127",
+    "texto": "Escolher a honestidade gentil quase sempre traz alívio logo em seguida.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-128",
+    "texto": "Quem nunca arrisca um palpite novo fica preso às respostas antigas.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-129",
+    "texto": "Reconstruir com calma vale mais do que insistir no que não faz mais sentido.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-130",
+    "texto": "Sua voz tem valor mesmo quando treme um pouco no começo.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-131",
+    "texto": "Encarar a tarefa que você mais evita costuma durar metade do tempo que você temia.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-132",
+    "texto": "Aprender algo do zero na vida adulta é uma das formas mais bonitas de valentia.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-133",
+    "texto": "Não deixe o medo de parecer iniciante te impedir de se tornar excelente.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-134",
+    "texto": "Um pequeno ato de sinceridade desfaz mal-entendidos que duravam semanas.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-135",
+    "texto": "Seguir o próprio ritmo num mundo apressado exige firmeza serena.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-136",
+    "texto": "Quando a porta certa fechar, confie na sua capacidade de construir outra entrada.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-137",
+    "texto": "O desconforto do crescimento é passageiro; o arrependimento de não tentar demora mais.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-138",
+    "texto": "Reconhecer que precisa descansar também pede coragem.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-139",
+    "texto": "Fazer o certo quando ninguém está vendo fortalece quem você é por dentro.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-140",
+    "texto": "A confiança nasce da soma das pequenas promessas que você cumpre consigo mesmo.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-141",
+    "texto": "Cada tentativa ensina algo que nenhuma teoria sozinha consegue explicar.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-142",
+    "texto": "Respire fundo: você não precisa ser invencível, só precisa continuar.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-143",
+    "texto": "Arriscar uma conversa sincera pode transformar um muro em ponte.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-144",
+    "texto": "Quem escolhe aprender em público inspira outras pessoas a tentarem também.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-145",
+    "texto": "O tamanho do seu passo não importa tanto quanto a decisão de não desistir de você.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-146",
+    "texto": "A coragem cotidiana mora nas escolhas discretas que ninguém aplaude.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-147",
+    "texto": "Permita-se sonhar um pouco maior do que o seu receio atual.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-148",
+    "texto": "Seguir em frente com gentileza é uma força rara e duradoura.",
+    "autor": "Fio do Dia",
+    "categoria": "Coragem"
+  },
+  {
+    "id": "norm-149",
+    "texto": "Descansar faz parte do trabalho; sem pausa, até a melhor ferramenta perde o fio.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-150",
+    "texto": "Beber água e esticar os ombros leva um minuto e muda o resto da tarde.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-151",
+    "texto": "O silêncio de cinco minutos organiza o que duas horas de correria bagunçaram.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-152",
+    "texto": "Nem toda pausa precisa ser produtiva; às vezes olhar o teto já basta.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-153",
+    "texto": "Dormir bem resolve metade dos problemas que pareciam insolúveis à meia-noite.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-154",
+    "texto": "Respirar devagar avisa ao corpo que não há incêndio acontecendo agora.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-155",
+    "texto": "Você não é uma máquina; seu rendimento sobe quando você respeita seu cansaço.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-156",
+    "texto": "Fazer uma pausa antes de responder evita palavras que não podem ser recolhidas.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-157",
+    "texto": "Uma caminhada curta costuma destravar ideias que a tela congelou.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-158",
+    "texto": "O intervalo entre as notas é o que transforma barulho em música.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-159",
+    "texto": "Desligar um pouco do mundo externo ajuda a ouvir o que você realmente sente.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-160",
+    "texto": "Cuidar da sua energia hoje garante presença de verdade amanhã.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-161",
+    "texto": "Almoçar longe da tela é um presente simples que o seu dia merece.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-162",
+    "texto": "Quando tudo emperrar, feche o caderno por dez minutos e volte com olhos novos.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-163",
+    "texto": "A pressa constante rouba a graça das conquistas assim que elas chegam.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-164",
+    "texto": "Parar por escolha própria é muito mais leve do que parar por exaustão.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-165",
+    "texto": "Um café tomado sem pressa vale por uma mini férias no meio da semana.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-166",
+    "texto": "Seu valor não diminui nos momentos em que você não está produzindo.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-167",
+    "texto": "A mente criativa adora os minutos em que você não está forçando nenhuma resposta.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-168",
+    "texto": "Ouvir uma música inteira sem fazer mais nada é um pequeno luxo acessível.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-169",
+    "texto": "Solte o maxilar, abaixe os ombros e respire fundo uma vez agora.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-170",
+    "texto": "Pausar não é desistir; é afinar o instrumento para continuar tocando bem.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-171",
+    "texto": "A noite foi feita para encerrar o expediente, inclusive dentro da cabeça.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-172",
+    "texto": "Dar tempo ao tempo também é uma decisão ativa.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-173",
+    "texto": "Um fim de semana realmente descansado melhora a segunda-feira inteira.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-174",
+    "texto": "Menos correria automática e mais presença nos intervalos do dia.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-175",
+    "texto": "Deixe o celular em outro cômodo por uma hora e sinta o tempo esticar.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-176",
+    "texto": "A paciência é uma pausa inteligente enquanto a solução amadurece.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-177",
+    "texto": "Quem sabe parar na hora certa chega inteiro no final da jornada.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-178",
+    "texto": "Olhar o céu no fim da tarde lembra que o mundo é maior que a nossa lista de tarefas.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-179",
+    "texto": "Respeitar o próprio limite hoje evita reconstruir a energia do zero amanhã.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-180",
+    "texto": "Um respiro consciente muda o tom de uma hora inteira.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-181",
+    "texto": "Desacelerar por dez minutos raramente atrasa a entrega e quase sempre melhora o resultado.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-182",
+    "texto": "O corpo avisa baixinho antes de gritar; vale escutar cedo.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-183",
+    "texto": "A quietude devolve o brilho às coisas simples que o cansaço apagou.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-184",
+    "texto": "Permita-se encerrar o dia em paz mesmo com itens ainda na lista.",
+    "autor": "Fio do Dia",
+    "categoria": "Pausa"
+  },
+  {
+    "id": "norm-185",
+    "texto": "Notar o que já funciona hoje acalma a ansiedade pelo que ainda falta.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-186",
+    "texto": "Um \"obrigado\" específico aquece o dia de quem fez algo no silêncio.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-187",
+    "texto": "Muitas coisas que hoje são rotina já foram um grande sonho seu no passado.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-188",
+    "texto": "Agradecer pelo pequeno treina o olhar para perceber a abundância cotidiana.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-189",
+    "texto": "Ter alguém com quem rir de bobagens é uma riqueza que não cabe em planilha.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-190",
+    "texto": "Reconhecer quem abriu caminho antes de nós torna a nossa caminhada mais humana.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-191",
+    "texto": "Um teto tranquilo, comida quente e uma boa conversa já fazem um dia memorável.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-192",
+    "texto": "Celebrar o progresso de hoje dá fôlego para o desafio de amanhã.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-193",
+    "texto": "Gratidão não ignora os dias difíceis; ela apenas lembra que a luz continua por perto.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-194",
+    "texto": "Enviar uma mensagem curta agradecendo a alguém melhora o dia de duas pessoas.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-195",
+    "texto": "A saúde que nos permite levantar e escolher o dia merece um segundo de apreço.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-196",
+    "texto": "Cada pessoa que te ensinou algo com paciência deixou um fio bonito na sua história.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-197",
+    "texto": "Valorizar o presente é o jeito mais seguro de não perder a vida esperando o futuro.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-198",
+    "texto": "Até os desvios do caminho costumam trazer aprendizados que a linha reta não teria.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-199",
+    "texto": "Olhar para trás e ver o quanto você evoluiu é um ótimo antídoto contra a dúvida.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-200",
+    "texto": "A beleza mora nos detalhes: o cheiro de café, a brisa na janela, uma risada sincera.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-201",
+    "texto": "Reconhecer o próprio esforço no fim do dia é uma forma justa de gratidão.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-202",
+    "texto": "Quem aprende a agradecer transforma encontros comuns em memórias queridas.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-203",
+    "texto": "Sempre há pelo menos uma coisa boa acontecendo, mesmo num dia nublado.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-204",
+    "texto": "A sorte fica mais visível para quem mantém os olhos abertos e o coração grato.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-205",
+    "texto": "Agradecer em voz alta multiplica a sensação de pertencimento.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-206",
+    "texto": "Os amigos que perguntam se você chegou bem são tesouros disfarçados de rotina.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-207",
+    "texto": "Cada livro, aula ou conversa que clareou sua mente merece um lugar especial na memória.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-208",
+    "texto": "Quando você para para contar o que deu certo, a semana parece muito mais gentil.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-209",
+    "texto": "A gratidão transforma o suficiente em bastante.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-210",
+    "texto": "Ter curiosidade para aprender ainda hoje é um motivo diário para comemorar.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-211",
+    "texto": "Um gesto de cuidado recebido nunca é pequeno demais para ser lembrado.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-212",
+    "texto": "Aprecie a companhia de quem te deixa ser você mesmo sem precisar de armadura.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-213",
+    "texto": "Fechar o dia lembrando de três momentos bons muda a qualidade do sono.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-214",
+    "texto": "A vida se enriquece quando a gente troca a pressa de ter pela alegria de notar.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-215",
+    "texto": "Agradecer pelo caminho enquanto ainda caminha torna a viagem mais doce.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-216",
+    "texto": "Pequenas gentilezas de desconhecidos lembram que o mundo ainda tem muito afeto.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-217",
+    "texto": "Um dia sem grandes sustos já é uma vitória silenciosa.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-218",
+    "texto": "A memória guarda com carinho tudo o que você viveu com atenção e gratidão.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-219",
+    "texto": "Dar valor ao que já está na mesa não impede de sonhar; só deixa o sonho mais leve.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-220",
+    "texto": "Honrar quem te apoiou nos começos mantém os pés no chão e o coração aberto.",
+    "autor": "Fio do Dia",
+    "categoria": "Gratidão"
+  },
+  {
+    "id": "norm-221",
+    "texto": "Boas ideias raramente nascem prontas; elas começam como rascunhos tortos que ganham jeito.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-222",
+    "texto": "Misturar duas referências improváveis costuma acender uma solução nova.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-223",
+    "texto": "A criatividade adora limites claros: quando tudo é possível, a gente trava.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-224",
+    "texto": "Anotar uma ideia solta no bolso impede que ela suma antes do jantar.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-225",
+    "texto": "Criar sem julgar na primeira hora deixa o inesperado aparecer.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-226",
+    "texto": "Observar como pessoas de outras áreas resolvem problemas amplia seu repertório.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-227",
+    "texto": "O tédio bem aproveitado costuma ser o berço das melhores invenções.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-228",
+    "texto": "Brincar com possibilidades sem medo de parecer bobo destrava soluções elegantes.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-229",
+    "texto": "Uma pergunta nova vale mais do que dez respostas repetidas.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-230",
+    "texto": "Se a ideia não coube hoje, guarde num caderno; ela pode encaixar perfeitamente mês que vem.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-231",
+    "texto": "Originalidade é juntar o que você viveu com o jeito único como você enxerga o mundo.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-232",
+    "texto": "Fazer algo com as próprias mãos lembra à mente que imaginar pode virar real.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-233",
+    "texto": "Trocar o caminho de volta para casa desperta o olhar para detalhes novos.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-234",
+    "texto": "Todo projeto marcante teve um momento em que parecia estranho demais.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-235",
+    "texto": "Experimentar em escala pequena torna o erro barato e o aprendizado rápido.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-236",
+    "texto": "A inspiração gosta de encontrar você já com a caneta na mão.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-237",
+    "texto": "Desenhar um rabisco simples esclarece mais do que três parágrafos confusos.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-238",
+    "texto": "Quem copia só repete; quem entende o porquê consegue reinventar.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-239",
+    "texto": "A restrição de tempo e recurso costuma revelar a versão mais inteligente da ideia.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-240",
+    "texto": "Ouvir histórias de pessoas diferentes da sua bolha alimenta a imaginação.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-241",
+    "texto": "Nem toda criação precisa virar negócio; criar por puro prazer renova a alma.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-242",
+    "texto": "Quando travar na solução, volte um passo e redesenhe o problema.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-243",
+    "texto": "O melhor rascunho é aquele que existe na mesa, não o genial que nunca saiu da cabeça.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-244",
+    "texto": "Compartilhar uma ideia em voz alta costuma mostrar o ajuste que faltava.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-245",
+    "texto": "A simplicidade criativa chega depois de cortar tudo o que era apenas enfeite.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-246",
+    "texto": "Curiosidade infantil com disciplina adulta forma uma dupla imbatível.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-247",
+    "texto": "Um erro inesperado às vezes abre uma porta melhor do que o plano original.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-248",
+    "texto": "Colecionar boas referências é como encher a despensa antes de cozinhar.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-249",
+    "texto": "Mude de lugar, mude o caderno ou mude o horário: o cérebro adora novidades sutis.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-250",
+    "texto": "Criar algo útil para uma única pessoa já muda um pedaço do mundo.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-251",
+    "texto": "O estilo próprio aparece quando você produz o suficiente para parar de imitar.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-252",
+    "texto": "Dê espaço para ideias ruins passarem; as boas costumam vir logo atrás na fila.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-253",
+    "texto": "Resolver um incômodo real do cotidiano é uma das fontes mais ricas de criatividade.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-254",
+    "texto": "A arte de editar é quase tão criativa quanto a arte de inventar.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-255",
+    "texto": "Cada esboço te aproxima da versão que vai fazer os olhos brilharem.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-256",
+    "texto": "Imaginar mundos melhores é o primeiro passo para construir ferramentas melhores.",
+    "autor": "Fio do Dia",
+    "categoria": "Criatividade"
+  },
+  {
+    "id": "norm-257",
+    "texto": "Um pouco todo dia constrói o que um esforço heroico num domingo não sustenta.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-258",
+    "texto": "Constância não é nunca falhar; é voltar no dia seguinte sem drama.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-259",
+    "texto": "O hábito vence a motivação em qualquer corrida longa.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-260",
+    "texto": "Cinco páginas por dia viram vários livros inteiros no fim do ano.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-261",
+    "texto": "O segredo de parecer talentoso quase sempre é ter praticado quando ninguém olhava.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-262",
+    "texto": "Progresso lento ainda é progresso; parado é que nada muda.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-263",
+    "texto": "Torne o bom hábito fácil de começar e ele vai se repetir quase sozinho.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-264",
+    "texto": "Nos dias sem brilho, cumprir o mínimo combinado mantém a chama acesa.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-265",
+    "texto": "Resultados duradouros crescem em silêncio antes de aparecerem na superfície.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-266",
+    "texto": "Quem cuida do processo todos os dias não precisa torcer por milagres na véspera.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-267",
+    "texto": "Cada repetição consciente deixa o difícil um pouco mais natural.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-268",
+    "texto": "A disciplina gentil funciona muito melhor do que a cobrança severa.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-269",
+    "texto": "Pular um dia não apaga a estrada que você já construiu.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-270",
+    "texto": "O tempo vai passar de qualquer jeito; escolha o que você quer encontrar pronto daqui a seis meses.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-271",
+    "texto": "A soma de dias comuns bem feitos cria resultados extraordinários.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-272",
+    "texto": "Não compare o seu capítulo dois com o capítulo vinte de outra pessoa.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-273",
+    "texto": "A prática diária transforma insegurança em familiaridade.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-274",
+    "texto": "Celebre a sequência que você mantém, mesmo quando cada passo parece discreto.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-275",
+    "texto": "Pequenos ajustes repetidos valem mais do que grandes promessas esquecidas.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-276",
+    "texto": "A constância silenciosa costuma surpreender até quem duvidava no começo.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-277",
+    "texto": "Fazer bem o básico todos os dias já coloca você muito à frente.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-278",
+    "texto": "Quando o ritmo apertar, reduza o tamanho do passo, mas mantenha o passo.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-279",
+    "texto": "A raiz cresce fundo antes de a árvore mostrar qualquer folha nova.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-280",
+    "texto": "Confiar no acúmulo dos pequenos dias traz calma para a caminhada.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-281",
+    "texto": "Você não precisa de um dia perfeito para avançar um centímetro.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-282",
+    "texto": "O compromisso consigo mesmo fica mais forte a cada pequena entrega concluída.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-283",
+    "texto": "A maestria é filha da paciência com a repetição bem orientada.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-284",
+    "texto": "Um ritmo sustentável chega muito mais longe do que um pico de exaustão.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-285",
+    "texto": "Registrar o que você já fez ajuda a enxergar a distância percorrida.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-286",
+    "texto": "Quem respeita o próprio ritmo não precisa correr atrás de atalhos.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-287",
+    "texto": "A melhoria de um por cento hoje parece invisível, mas muda tudo em um ano.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-288",
+    "texto": "Mantenha o fio esticado com cuidado: nem frouxo demais, nem tenso até arrebentar.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-289",
+    "texto": "O dia em que você menos tem vontade costuma ser o que mais fortalece o hábito.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-290",
+    "texto": "Construir com calma é o jeito mais seguro de não precisar refazer às pressas.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-291",
+    "texto": "Continue aparecendo para aquilo que importa para você.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-292",
+    "texto": "Cada semana constante prova que você é capaz de sustentar o que decide.",
+    "autor": "Fio do Dia",
+    "categoria": "Constância"
+  },
+  {
+    "id": "norm-293",
+    "texto": "Ser gentil com quem está tendo um dia difícil pode ser a virada que a pessoa precisava.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-294",
+    "texto": "Ouvir sem preparar a resposta enquanto o outro fala é um gesto raro de cuidado.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-295",
+    "texto": "Chamar as pessoas pelo nome e olhar nos olhos humaniza qualquer rotina.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-296",
+    "texto": "A firmeza educada resolve muito mais do que o tom elevado.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-297",
+    "texto": "Compartilhar o que você sabe sem superioridade multiplica o aprendizado de todo mundo.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-298",
+    "texto": "Um elogio sincero em público e uma correção gentil em particular constroem confiança.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-299",
+    "texto": "Nunca sabemos o peso silencioso que a pessoa ao lado está carregando hoje.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-300",
+    "texto": "Gentileza não é fraqueza; é força bem conduzida.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-301",
+    "texto": "Responder com calma quando o clima esquenta muda a direção da conversa inteira.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-302",
+    "texto": "Ajudar alguém a começar sem cobrar nada em troca deixa o mundo um pouco melhor.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-303",
+    "texto": "Guardar espaço para quem fala mais baixo enriquece qualquer equipe.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-304",
+    "texto": "Pedir desculpas sem colocar um \"mas\" no meio cura quase qualquer atrito.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-305",
+    "texto": "Lembrar de um detalhe que alguém contou semana passada mostra atenção genuína.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-306",
+    "texto": "A cordialidade nos pequenos encontros torna a cidade inteira mais habitável.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-307",
+    "texto": "Apoiar o sonho de um amigo custa pouco e fica guardado para sempre.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-308",
+    "texto": "Explicar com paciência a mesma coisa duas vezes é sinal de quem realmente quer ajudar.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-309",
+    "texto": "Dar o benefício da dúvida antes de julgar evita metade das brigas desnecessárias.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-310",
+    "texto": "A gentileza começa dentro de casa, inclusive no jeito como você fala consigo mesmo.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-311",
+    "texto": "Celebrar a conquista de outra pessoa não diminui o seu brilho; só aumenta a luz da sala.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-312",
+    "texto": "Um café oferecido na hora certa diz \"eu me importo\" sem precisar de discurso.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-313",
+    "texto": "Deixar o ambiente melhor do que você encontrou é uma regra simples que nunca falha.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-314",
+    "texto": "Perguntar \"como você está de verdade?\" abre conversas que importam.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-315",
+    "texto": "Respeitar o tempo das outras pessoas é uma forma prática de carinho.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-316",
+    "texto": "A generosidade intelectual transforma colegas em parceiros de longa data.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-317",
+    "texto": "Sorrir para quem atende no balcão muda o ritmo de um turno cansativo.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-318",
+    "texto": "Reconhecer o mérito de quem trabalhou nos bastidores faz justiça e cria lealdade.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-319",
+    "texto": "Palavras cuidadosas constroem pontes onde a pressa só levantaria muros.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-320",
+    "texto": "Acolher quem acabou de chegar faz diferença por meses.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-321",
+    "texto": "Oferecer clareza em vez de ironia torna o convívio muito mais leve.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-322",
+    "texto": "A verdadeira elegância aparece no modo como tratamos quem não pode nos oferecer nada em troca.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-323",
+    "texto": "Enviar uma música ou uma frase boa para alguém é um abraço à distância.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-324",
+    "texto": "Cuidar das relações é o investimento com maior retorno ao longo da vida.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-325",
+    "texto": "Paciência com quem está aprendendo lembra a todos que um dia fomos iniciantes também.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-326",
+    "texto": "A empatia encurta distâncias que nenhuma tecnologia sozinha consegue atravessar.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-327",
+    "texto": "Um gesto pequeno feito com presença vale mais do que um grande gesto apressado.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-328",
+    "texto": "Espalhar calma onde há pressa é uma das melhores formas de gentileza.",
+    "autor": "Fio do Dia",
+    "categoria": "Gentileza"
+  },
+  {
+    "id": "norm-329",
+    "texto": "Quem mantém a curiosidade viva nunca envelhece por dentro.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-330",
+    "texto": "A melhor maneira de aprender de verdade é tentar explicar o assunto de forma simples.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-331",
+    "texto": "Cada \"como isso funciona?\" abre uma janela nova no seu dia.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-332",
+    "texto": "Ler sobre um tema fora da sua área costuma trazer ideias ótimas para dentro dela.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-333",
+    "texto": "A dúvida bem formulada já é metade do caminho até a resposta.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-334",
+    "texto": "Errar enquanto investiga não é fracasso; é o mapa dizendo por onde não ir.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-335",
+    "texto": "Conversar com quem pensa diferente amplia horizontes sem precisar concordar com tudo.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-336",
+    "texto": "Aprender uma coisa pequena hoje deixa o seu amanhã mais interessante.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-337",
+    "texto": "O espanto diante das coisas simples é o combustível de quem nunca para de descobrir.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-338",
+    "texto": "Testar uma hipótese vale mais do que defender uma opinião sem conferir.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-339",
+    "texto": "Toda habilidade que você admira em alguém pode ser aprendida em pedaços.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-340",
+    "texto": "Fazer boas perguntas costuma impressionar mais do que ter todas as respostas prontas.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-341",
+    "texto": "A curiosidade transforma uma fila demorada em observação interessante.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-342",
+    "texto": "Anotar o que você descobriu hoje fixa o conhecimento e cria seu próprio acervo.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-343",
+    "texto": "Quando um assunto parecer chato demais, procure a história humana por trás dele.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-344",
+    "texto": "Quem acha que já sabe tudo fecha a porta para o que o mundo ainda tem a ensinar.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-345",
+    "texto": "Aprender junto com outras pessoas multiplica a graça da descoberta.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-346",
+    "texto": "Um experimento curioso de quinze minutos pode virar a sua próxima paixão.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-347",
+    "texto": "Olhar de perto para algo cotidiano quase sempre revela uma engenharia surpreendente.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-348",
+    "texto": "Desmontar uma ideia para ver como ela se sustenta afia o pensamento crítico.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-349",
+    "texto": "A mente aberta seleciona melhor porque conhece mais opções.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-350",
+    "texto": "Ler dez minutos antes de dormir apresenta mundos inteiros sem sair do quarto.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-351",
+    "texto": "Trocar o julgamento rápido pela pergunta sincera quase sempre revela algo útil.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-352",
+    "texto": "O conhecimento compartilhado é o único bem que cresce quando você divide.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-353",
+    "texto": "Seguir o fio de uma pergunta simples já levou muita gente a grandes descobertas.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-354",
+    "texto": "Não existe pergunta pequena quando a vontade de entender é genuína.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-355",
+    "texto": "Aprender por prazer devolve o brilho aos olhos em qualquer fase da vida.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-356",
+    "texto": "Observar sem pressa ensina detalhes que o olhar distraído nunca alcança.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-357",
+    "texto": "Cada erro bem analisado vira um atalho valioso na próxima tentativa.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-358",
+    "texto": "A curiosidade é a bússola mais confiável quando você não sabe qual será o próximo passo.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-359",
+    "texto": "Misturar teoria com prática faz o conhecimento criar raiz.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-360",
+    "texto": "Sempre há uma perspectiva nova esperando por quem aceita olhar de outro ângulo.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-361",
+    "texto": "O prazer de entender algo que antes parecia difícil não tem preço.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-362",
+    "texto": "Cultive perguntas boas; elas acompanham você por muito mais tempo do que respostas rápidas.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-363",
+    "texto": "Descobrir algo novo hoje é um lembrete de que ainda há muito mundo pela frente.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-364",
+    "texto": "Quem pergunta com humildade aprende com qualquer pessoa que cruza o caminho.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  },
+  {
+    "id": "norm-365",
+    "texto": "O aprendizado contínuo transforma curiosidade em liberdade.",
+    "autor": "Fio do Dia",
+    "categoria": "Curiosidade"
+  }
+]
