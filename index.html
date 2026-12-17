@@ -12,11 +12,17 @@
     <link rel="stylesheet" href="./assets/fonts/fontes.css" />
     <link rel="stylesheet" href="./css/tokens.css" />
     <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/tema-dev.css" />
   </head>
-  <body>
+  <body data-modo="normal" data-tela="leitura">
     <div class="pagina">
       <header class="topo">
-        <div class="marca">
+        <button
+          id="btn-marca"
+          type="button"
+          class="marca-btn"
+          aria-label="Fio do Dia"
+        >
           <img
             src="./assets/logo.png"
             alt="Logo do Fio do Dia"
@@ -24,12 +30,21 @@
             width="36"
             height="36"
           />
-          <h1 class="marca-titulo">Fio do Dia</h1>
-        </div>
+          <span id="marca-titulo" class="marca-titulo">Fio do Dia</span>
+        </button>
 
-        <div class="selo-progresso" id="selo-baralho" aria-live="polite">
-          <span class="material-symbols-outlined icone-sm" aria-hidden="true">auto_stories</span>
-          <span id="texto-selo-baralho">Carregando baralho...</span>
+        <div class="topo-controles">
+          <div class="selo-progresso" id="selo-baralho" aria-live="polite">
+            <span class="material-symbols-outlined icone-sm" aria-hidden="true">auto_stories</span>
+            <span id="texto-selo-baralho">Carregando baralho...</span>
+          </div>
+
+          <button id="btn-alternar-modo" type="button" class="btn-modo" hidden>
+            <span id="icone-alternar-modo" class="material-symbols-outlined icone-sm" aria-hidden="true"
+              >terminal</span
+            >
+            <span id="texto-alternar-modo">Modo dev</span>
+          </button>
         </div>
       </header>
 
@@ -54,12 +69,12 @@
                   class="material-symbols-outlined icone-md"
                   aria-hidden="true"
                 >wb_sunny</span>
-                <span>Abrindo a página do dia...</span>
+                <span id="texto-etiqueta-abertura">Abrindo a página do dia...</span>
               </span>
               <span id="contador-abertura" class="abertura-tempo" aria-live="off">4s</span>
             </div>
 
-            <div class="abertura-corpo">
+            <div id="abertura-corpo-normal" class="abertura-corpo">
               <img
                 src="./assets/images/logo-3d.png"
                 alt="Símbolo em 3D do Fio do Dia: fio enrolado formando um balão de fala"
@@ -70,6 +85,16 @@
               <p id="saudacao-titulo" class="abertura-titulo">Bom dia</p>
               <p id="saudacao-subtitulo" class="abertura-subtitulo">
                 Um fio novo para começar o dia com leveza.
+              </p>
+            </div>
+
+            <div id="abertura-corpo-dev" class="abertura-dev-linhas" hidden>
+              <p id="saudacao-dev-titulo" class="abertura-titulo">Bom dia</p>
+              <p class="abertura-dev-linha">
+                <span class="tag-ok">[OK]</span><span id="saudacao-dev-subtitulo">Inicializando thread.do.dia</span>
+              </p>
+              <p class="abertura-dev-linha">
+                <span class="tag-ok">[OK]</span>Embaralhando baralho dev sem repetição<span class="cursor-terminal">_</span>
               </p>
             </div>
 
@@ -88,6 +113,17 @@
 
         <!-- Área de leitura do fio -->
         <section id="secao-leitura" class="leitura" hidden aria-label="Leitura do fio">
+          <!-- Aviso de prova indisponível ou espera de 1 minuto -->
+          <div id="aviso-prova" class="alerta alerta-erro" role="alert" hidden>
+            <span class="material-symbols-outlined icone-md alerta-icone" aria-hidden="true"
+              >schedule</span
+            >
+            <div class="alerta-texto">
+              <strong id="aviso-prova-titulo" class="alerta-titulo">Prova temporariamente indisponível</strong>
+              <p id="aviso-prova-descricao" class="alerta-descricao"></p>
+            </div>
+          </div>
+
           <!-- Aviso de frase de reserva -->
           <div id="aviso-reserva" class="alerta alerta-erro" role="alert" hidden>
             <span class="material-symbols-outlined icone-md alerta-icone" aria-hidden="true"
@@ -148,7 +184,7 @@
             <header class="cartao-fio-topo">
               <span id="fio-contagem" class="fio-meta">Fio 1 de 365 · Restam 364</span>
               <span class="fio-categoria">
-                <span class="material-symbols-outlined icone-sm" aria-hidden="true"
+                <span id="fio-categoria-icone" class="material-symbols-outlined icone-sm" aria-hidden="true"
                   >auto_stories</span
                 >
                 <span id="fio-categoria-texto">Começo</span>
@@ -156,6 +192,7 @@
             </header>
 
             <figure class="fio-figura">
+              <div id="fio-dev-prefixo" class="fio-dev-prefixo" hidden>git commit -m</div>
               <blockquote id="fio-texto" class="fio-texto">
                 Carregando seu fio do dia...
               </blockquote>
@@ -163,7 +200,34 @@
             </figure>
           </article>
 
-          <div class="barra-acoes">
+          <div id="barra-acoes-leitura" class="barra-acoes-leitura somente-proximo">
+            <div
+              id="seletor-formato-dev"
+              class="seletor-formato-dev"
+              role="group"
+              aria-label="Formato da frase no modo dev"
+              hidden
+            >
+              <button
+                id="btn-formato-commit"
+                type="button"
+                class="btn-formato"
+                aria-pressed="true"
+              >
+                <span class="material-symbols-outlined icone-sm" aria-hidden="true">terminal</span>
+                <span>Commit</span>
+              </button>
+              <button
+                id="btn-formato-comentario"
+                type="button"
+                class="btn-formato"
+                aria-pressed="false"
+              >
+                <span class="material-symbols-outlined icone-sm" aria-hidden="true">code</span>
+                <span>Comentário</span>
+              </button>
+            </div>
+
             <button id="btn-proximo-fio" type="button" class="btn btn-primario">
               <span>Próximo fio</span>
               <span class="material-symbols-outlined icone-md" aria-hidden="true"
@@ -172,10 +236,104 @@
             </button>
           </div>
         </section>
+
+        <!-- Tela Prova de identidade -->
+        <section id="secao-prova" class="prova" hidden aria-label="Prova de identidade do modo dev">
+          <div class="prova-topo">
+            <button id="btn-voltar-prova" type="button" class="btn btn-secundario">
+              <span class="material-symbols-outlined icone-md" aria-hidden="true">arrow_back</span>
+              <span>Voltar ao Fio do Dia</span>
+            </button>
+
+            <div class="prova-status">
+              <span id="prova-etapa">Desafio 1 de 3</span>
+              <span class="prova-selo-acertos">
+                <span class="material-symbols-outlined icone-sm" aria-hidden="true">check_circle</span>
+                <span id="prova-acertos">Acertos: 0</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="prova-banner">
+            <code>$ thread.do.dia --liberar-modo-dev<span class="cursor-terminal">_</span></code>
+            <span class="prova-banner-etiqueta">Prova de identidade</span>
+          </div>
+
+          <!-- Etapa de desafio -->
+          <div id="prova-etapa-desafio" class="prova">
+            <article class="prova-cartao">
+              <h2 id="prova-pergunta" class="prova-pergunta">Carregando desafio...</h2>
+            </article>
+
+            <div
+              id="prova-alternativas"
+              class="prova-alternativas"
+              role="group"
+              aria-label="Alternativas do desafio"
+            ></div>
+
+            <div id="prova-feedback" class="alerta alerta-destaque" role="status" aria-live="polite" hidden>
+              <span id="prova-feedback-icone" class="material-symbols-outlined icone-md alerta-icone" aria-hidden="true"
+                >check_circle</span
+              >
+              <div class="alerta-texto">
+                <strong id="prova-feedback-titulo" class="alerta-titulo"></strong>
+                <p id="prova-feedback-explicacao" class="alerta-descricao"></p>
+              </div>
+            </div>
+
+            <div class="prova-acoes">
+              <button id="btn-proximo-desafio" type="button" class="btn btn-primario" hidden>
+                <span id="texto-proximo-desafio">Próximo desafio</span>
+                <span class="material-symbols-outlined icone-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Resultado: Acesso liberado -->
+          <article id="prova-resultado-aprovado" class="prova-cartao prova-cartao-sucesso" hidden>
+            <div class="prova-cabecalho-resultado prova-cabecalho-sucesso">
+              <span class="material-symbols-outlined icone-lg" aria-hidden="true">lock_open</span>
+              <span>ACESSO LIBERADO</span>
+            </div>
+            <h2 id="prova-aprovado-titulo" class="prova-pergunta"></h2>
+            <p class="alerta-descricao">
+              Modo dev desbloqueado neste dispositivo. A chave para alternar entre Modo normal e
+              Modo dev agora fica sempre disponível no topo.
+            </p>
+            <div class="prova-acoes">
+              <button id="btn-entrar-dev" type="button" class="btn btn-primario">
+                <span>Entrar no thread.do.dia</span>
+                <span class="material-symbols-outlined icone-md" aria-hidden="true">terminal</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Resultado: Acesso negado -->
+          <article id="prova-resultado-reprovado" class="prova-cartao prova-cartao-erro" hidden>
+            <div class="prova-cabecalho-resultado prova-cabecalho-erro">
+              <span class="material-symbols-outlined icone-lg" aria-hidden="true">cancel</span>
+              <span id="prova-reprovado-selo">ACESSO NEGADO</span>
+            </div>
+            <h2 class="prova-pergunta">Quase lá, mas o deploy foi barrado no review.</h2>
+            <p class="alerta-descricao">
+              Enquanto o terminal esfria, fique com um fio do modo normal:
+            </p>
+            <blockquote id="prova-frase-normal" class="prova-frase-apoio"></blockquote>
+            <p id="prova-espera-texto" class="alerta-descricao" aria-live="polite">
+              Nova tentativa (com outros desafios) liberada em 60s.
+            </p>
+            <div class="prova-acoes">
+              <button id="btn-voltar-normal-pos-reprovacao" type="button" class="btn btn-secundario">
+                <span>Voltar ao Modo normal</span>
+              </button>
+            </div>
+          </article>
+        </section>
       </main>
 
       <footer class="rodape">
-        <p class="rodape-texto">
+        <p id="rodape-texto" class="rodape-texto">
           Fio do Dia · Leitura calma, sem anúncios e sem repetições precoces.
         </p>
       </footer>
