@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="Logo do Fio do Dia" width="160"></p>
+
 # Fio do Dia
 
 Pílulas diárias de sabedoria em português, curtas, originais e sem propaganda, para começar o dia sem repetições precoces — com um modo voltado ao público geral e o modo dev (`thread.do.dia`), feito para quem trabalha ou estuda tecnologia.
@@ -8,12 +10,31 @@ Pílulas diárias de sabedoria em português, curtas, originais e sem propaganda
 - **Dev leitor:** desbloqueia o modo dev (`thread.do.dia`), ri do próprio dia a dia de programação, evolui de nível e compartilha frases com a equipe.
 - **Dev contribuidor:** amplia o acervo com novas frases e desafios e valida tudo no ambiente de testes antes de contribuir.
 
+## Funcionalidades
+
+- **Abertura temática pela hora do dia:** saudação adaptada ao período do dia (manhã, tarde, noite e madrugada) com duração de 4 segundos, opção de pular com um toque ou tecla e respeito à preferência de movimento reduzido.
+- **Baralho embaralhado sem repetição:** exibe um fio por vez a partir de 365 frases originais, mostrando quantas frases já foram vistas e quantas restam, e retoma exatamente de onde você parou ao reabrir no mesmo dispositivo.
+- **Comemoração de fim de ciclo:** celebra a conclusão de todas as frases do baralho e inicia um novo embaralhamento sem repetir imediatamente a última frase vista.
+- **Validação resiliente do acervo:** valida automaticamente frases e desafios (campos obrigatórios, identificador único e limite de 200 caracteres), ignorando itens inválidos sem travar e exibindo uma frase de reserva se o acervo inteiro falhar.
+
 ## Tecnologias
 
 - HTML5, CSS3 e JavaScript puro (ES Modules)
 - `localStorage`, Service Worker (Cache API), JSON estático e Canvas API
 - GitHub Pages (hospedagem estática)
 - Node.js (`node --test`) para testes automatizados
+
+## Estrutura do projeto
+
+```text
+.
+├── index.html          # Página principal da aplicação
+├── assets/             # Logo, favicon, fontes locais (woff2) e imagem de abertura
+├── css/                # Tokens de tema e estilos responsivos
+├── data/               # Acervos em JSON (frases normais, frases dev e desafios)
+├── js/                 # Módulos ES puros (validador, baralho, saudação, estado e interface)
+└── tests/              # Testes automatizados em node --test
+```
 
 ## Como rodar
 
