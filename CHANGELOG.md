@@ -6,6 +6,9 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 
 ### Adicionado
 
+- Favoritas em lista única (mais recentes primeiro) com indicação do modo de origem, remoção e estado vazio orientador.
+- Tela dedicada de compartilhamento com prévia em Canvas PNG no visual do modo ativo, envio em texto, imagem, comentário de código e mensagem de commit, toast flutuante com retorno visual no botão e fallbacks automáticos.
+- Contagem de sequência de dias seguidos pelo relógio local, progressão de níveis no modo dev (Estagiário a Tech Lead) pela maior sequência e atalhos de teclado (`N`, `F`, `S`) exclusivos da leitura no modo dev.
 - Modo dev (`thread.do.dia`) independente em visual escuro de terminal, com abertura `[OK]`, baralho próprio de 365 frases sobre tecnologia e persistência local da escolha entre visitas.
 - Acesso discreto ao modo dev por 5 toques na marca (com pista visual no 3º toque) e prova de identidade com 3 desafios sorteados, explicação imediata, aprovação com 2 acertos, espera de 1 minuto em caso de reprovação e chave fixa de alternância após desbloqueio.
 - Alternância entre exibição de mensagem de commit (`git commit -m`) e comentário de código (`//`) no modo dev, com preferência salva no dispositivo.

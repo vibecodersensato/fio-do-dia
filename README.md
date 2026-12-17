@@ -4,6 +4,8 @@
 
 Pílulas diárias de sabedoria em português, curtas, originais e sem propaganda, para começar o dia sem repetições precoces — com um modo voltado ao público geral e o modo dev (`thread.do.dia`), feito para quem trabalha ou estuda tecnologia.
 
+**Acesse online:** https://vibecodersensato.github.io/fio-do-dia/
+
 ## Para quem é
 
 - **Leitor do dia a dia:** acompanha frases curtas e originais sem repetições, salva suas favoritas e mantém sua sequência diária.
@@ -17,6 +19,9 @@ Pílulas diárias de sabedoria em português, curtas, originais e sem propaganda
 - **Comemoração de fim de ciclo:** celebra a conclusão de todas as frases do baralho e inicia um novo embaralhamento sem repetir imediatamente a última frase vista.
 - **Validação resiliente do acervo:** valida automaticamente frases e desafios (campos obrigatórios, identificador único e limite de 200 caracteres), ignorando itens inválidos sem travar e exibindo uma frase de reserva se o acervo inteiro falhar.
 - **Modo dev (`thread.do.dia`) com prova de identidade:** acesso discreto por 5 toques na marca (com pista visual no 3º toque) que abre 3 desafios de programação (aprovação com 2 acertos e espera de 1 minuto após reprovação); após desbloqueado, mantém a chave fixa nos dois modos, baralhos independentes, abertura em estilo terminal e alternância entre formato de mensagem de commit e comentário de código.
+- **Favoritas em lista única:** marque e remova frases de qualquer modo com indicação de origem e ordenação das mais recentes primeiro.
+- **Compartilhamento em texto, imagem e formatos dev:** compartilhe o fio atual como texto, imagem PNG gerada no visual do modo ativo (com prévia ao vivo), comentário de código ou mensagem de commit, com toast e retorno visual imediato e fallbacks claros para cópia ou download.
+- **Sequência diária, níveis dev e atalhos:** acompanha seus dias consecutivos preservando a maior sequência, exibe seu nível dev (Estagiário a Tech Lead) e oferece atalhos de teclado (`N` próximo fio, `F` favoritar e `S` compartilhar) no modo dev.
 
 ## Tecnologias
 
