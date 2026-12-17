@@ -60,6 +60,10 @@ Pílulas diárias de sabedoria em português, curtas, originais e sem propaganda
 | Rodar os testes | `node --test` |
 | Verificar formatação | `npx prettier --check .` |
 
+## Versão atual
+
+1.0.0. O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
+
 ## Este projeto foi criado com Urdume
 
 <a href="https://github.com/gustavoguanabara/urdume"><picture><source media="(prefers-color-scheme: dark)" srcset="urdume/imgs/urdume-flat-light.png"><img src="urdume/imgs/urdume-flat-dark.png" width="80" align="left" alt="Símbolo do Urdume"></picture></a>
