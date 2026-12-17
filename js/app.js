@@ -1,4 +1,4 @@
-import { FRASE_RESERVA, validarFrases } from './validador.js';
+import { FRASE_RESERVA, validarFrases, validarDesafios } from './validador.js';
 import {
   sincronizarBaralho,
   obterIdAtual,
@@ -8,37 +8,103 @@ import {
 } from './baralho.js';
 import { obterSaudacao } from './saudacao.js';
 import { carregarEstado, salvarEstado } from './estado.js';
+import { formatarFioDev, normalizarFormatoDev } from './formato-dev.js';
+import {
+  obterTempoEsperaRestanteMs,
+  sortearDesafios,
+  avaliarResposta,
+  avaliarResultadoProva,
+} from './prova.js';
 
 const DURACAO_ABERTURA_MS = 4000;
+const JANELA_TOQUES_MS = 4000;
+const TOQUES_PISTA = 3;
+const TOQUES_DESBLOQUEIO = 5;
+const LETRAS_ALTERNATIVAS = ['A', 'B', 'C', 'D'];
 
 const elementos = {
+  btnMarca: document.getElementById('btn-marca'),
+  marcaTitulo: document.getElementById('marca-titulo'),
+  btnAlternarModo: document.getElementById('btn-alternar-modo'),
+  iconeAlternarModo: document.getElementById('icone-alternar-modo'),
+  textoAlternarModo: document.getElementById('texto-alternar-modo'),
   secaoAbertura: document.getElementById('secao-abertura'),
   cartaoAbertura: document.getElementById('cartao-abertura'),
   iconePeriodo: document.getElementById('icone-periodo'),
+  textoEtiquetaAbertura: document.getElementById('texto-etiqueta-abertura'),
   contadorAbertura: document.getElementById('contador-abertura'),
+  aberturaCorpoNormal: document.getElementById('abertura-corpo-normal'),
+  aberturaCorpoDev: document.getElementById('abertura-corpo-dev'),
   saudacaoTitulo: document.getElementById('saudacao-titulo'),
   saudacaoSubtitulo: document.getElementById('saudacao-subtitulo'),
+  saudacaoDevTitulo: document.getElementById('saudacao-dev-titulo'),
+  saudacaoDevSubtitulo: document.getElementById('saudacao-dev-subtitulo'),
   btnPularAbertura: document.getElementById('btn-pular-abertura'),
   secaoLeitura: document.getElementById('secao-leitura'),
+  avisoProva: document.getElementById('aviso-prova'),
+  avisoProvaTitulo: document.getElementById('aviso-prova-titulo'),
+  avisoProvaDescricao: document.getElementById('aviso-prova-descricao'),
   avisoReserva: document.getElementById('aviso-reserva'),
   avisoArmazenamento: document.getElementById('aviso-armazenamento'),
   painelFimCiclo: document.getElementById('painel-fim-ciclo'),
   btnNovoCiclo: document.getElementById('btn-novo-ciclo'),
   fioContagem: document.getElementById('fio-contagem'),
+  fioCategoriaIcone: document.getElementById('fio-categoria-icone'),
   fioCategoriaTexto: document.getElementById('fio-categoria-texto'),
+  fioDevPrefixo: document.getElementById('fio-dev-prefixo'),
   fioTexto: document.getElementById('fio-texto'),
   fioAutor: document.getElementById('fio-autor'),
+  barraAcoesLeitura: document.getElementById('barra-acoes-leitura'),
+  seletorFormatoDev: document.getElementById('seletor-formato-dev'),
+  btnFormatoCommit: document.getElementById('btn-formato-commit'),
+  btnFormatoComentario: document.getElementById('btn-formato-comentario'),
   btnProximoFio: document.getElementById('btn-proximo-fio'),
   textoSeloBaralho: document.getElementById('texto-selo-baralho'),
+  rodapeTexto: document.getElementById('rodape-texto'),
+  secaoProva: document.getElementById('secao-prova'),
+  btnVoltarProva: document.getElementById('btn-voltar-prova'),
+  provaEtapa: document.getElementById('prova-etapa'),
+  provaAcertos: document.getElementById('prova-acertos'),
+  provaEtapaDesafio: document.getElementById('prova-etapa-desafio'),
+  provaPergunta: document.getElementById('prova-pergunta'),
+  provaAlternativas: document.getElementById('prova-alternativas'),
+  provaFeedback: document.getElementById('prova-feedback'),
+  provaFeedbackIcone: document.getElementById('prova-feedback-icone'),
+  provaFeedbackTitulo: document.getElementById('prova-feedback-titulo'),
+  provaFeedbackExplicacao: document.getElementById('prova-feedback-explicacao'),
+  btnProximoDesafio: document.getElementById('btn-proximo-desafio'),
+  textoProximoDesafio: document.getElementById('texto-proximo-desafio'),
+  provaResultadoAprovado: document.getElementById('prova-resultado-aprovado'),
+  provaAprovadoTitulo: document.getElementById('prova-aprovado-titulo'),
+  btnEntrarDev: document.getElementById('btn-entrar-dev'),
+  provaResultadoReprovado: document.getElementById('prova-resultado-reprovado'),
+  provaReprovadoSelo: document.getElementById('prova-reprovado-selo'),
+  provaFraseNormal: document.getElementById('prova-frase-normal'),
+  provaEsperaTexto: document.getElementById('prova-espera-texto'),
+  btnVoltarNormalPosReprovacao: document.getElementById('btn-voltar-normal-pos-reprovacao'),
 };
 
 let estadoApp = null;
-let mapaFrases = new Map();
-let idsValidos = [];
-let usandoReserva = false;
+const acervos = {
+  normal: { mapa: new Map(), ids: [], usandoReserva: false },
+  dev: { mapa: new Map(), ids: [], usandoReserva: false },
+};
+let desafiosValidos = [];
 let aberturaEncerrada = false;
 let timerAbertura = null;
 let intervaloContagem = null;
+let contagemToques = 0;
+let timerToques = null;
+let timerPista = null;
+let intervaloEsperaProva = null;
+
+let sessaoProva = {
+  ativa: false,
+  desafios: [],
+  indice: 0,
+  acertos: 0,
+  respondido: false,
+};
 
 function obterStorageSeguro() {
   try {
@@ -48,12 +114,56 @@ function obterStorageSeguro() {
   }
 }
 
+function obterModoAtivo() {
+  return estadoApp.devDesbloqueado && estadoApp.modoAtual === 'dev' ? 'dev' : 'normal';
+}
+
+function obterChaveBaralho(modo) {
+  return modo === 'dev' ? 'baralhoDev' : 'baralhoNormal';
+}
+
+function aplicarTemaEMarca() {
+  const modo = obterModoAtivo();
+  const ehDev = modo === 'dev';
+
+  document.body.dataset.modo = modo;
+  document.title = ehDev ? 'thread.do.dia — Fio do Dia' : 'Fio do Dia';
+  elementos.marcaTitulo.textContent = ehDev ? 'thread.do.dia' : 'Fio do Dia';
+  elementos.rodapeTexto.textContent = ehDev
+    ? 'thread.do.dia · Pílulas de tecnologia sem anúncios e sem repetições precoces.'
+    : 'Fio do Dia · Leitura calma, sem anúncios e sem repetições precoces.';
+
+  elementos.btnAlternarModo.hidden = !estadoApp.devDesbloqueado || sessaoProva.ativa;
+  if (estadoApp.devDesbloqueado) {
+    elementos.iconeAlternarModo.textContent = ehDev ? 'auto_stories' : 'terminal';
+    elementos.textoAlternarModo.textContent = ehDev ? 'Modo normal' : 'Modo dev';
+  }
+
+  elementos.seletorFormatoDev.hidden = !ehDev;
+  elementos.barraAcoesLeitura.classList.toggle('somente-proximo', !ehDev);
+
+  const formato = normalizarFormatoDev(estadoApp.formatoDev);
+  elementos.btnFormatoCommit.setAttribute('aria-pressed', String(formato === 'commit'));
+  elementos.btnFormatoComentario.setAttribute('aria-pressed', String(formato === 'comentario'));
+}
+
 function atualizarAbertura() {
-  const saudacao = obterSaudacao(new Date(), 'normal');
-  elementos.saudacaoTitulo.textContent = saudacao.titulo;
-  elementos.saudacaoSubtitulo.textContent = saudacao.subtitulo;
+  const modo = obterModoAtivo();
+  const ehDev = modo === 'dev';
+  const saudacao = obterSaudacao(new Date(), modo);
+
+  elementos.aberturaCorpoNormal.hidden = ehDev;
+  elementos.aberturaCorpoDev.hidden = !ehDev;
+  elementos.textoEtiquetaAbertura.textContent = ehDev
+    ? 'boot :: thread.do.dia'
+    : 'Abrindo a página do dia...';
   elementos.iconePeriodo.textContent =
     saudacao.periodo === 'manha' || saudacao.periodo === 'tarde' ? 'wb_sunny' : 'bedtime';
+
+  elementos.saudacaoTitulo.textContent = saudacao.titulo;
+  elementos.saudacaoSubtitulo.textContent = saudacao.subtitulo;
+  elementos.saudacaoDevTitulo.textContent = saudacao.titulo;
+  elementos.saudacaoDevSubtitulo.textContent = saudacao.subtitulo;
 }
 
 function encerrarAbertura() {
@@ -70,7 +180,9 @@ function encerrarAbertura() {
   }
 
   elementos.secaoAbertura.hidden = true;
-  elementos.secaoLeitura.hidden = false;
+  if (!sessaoProva.ativa) {
+    elementos.secaoLeitura.hidden = false;
+  }
 }
 
 function iniciarAbertura() {
@@ -107,31 +219,59 @@ function iniciarAbertura() {
 }
 
 function renderizarFio() {
-  if (usandoReserva) {
+  aplicarTemaEMarca();
+
+  const modo = obterModoAtivo();
+  const ehDev = modo === 'dev';
+  const acervo = acervos[modo];
+  const baralho = estadoApp[obterChaveBaralho(modo)];
+
+  elementos.fioCategoriaIcone.textContent = ehDev ? 'terminal' : 'auto_stories';
+
+  if (acervo.usandoReserva) {
     elementos.avisoReserva.hidden = false;
     elementos.painelFimCiclo.hidden = true;
     elementos.fioContagem.textContent = 'Fio de reserva';
     elementos.textoSeloBaralho.textContent = 'Modo de reserva';
     elementos.fioCategoriaTexto.textContent = FRASE_RESERVA.categoria;
-    elementos.fioTexto.textContent = `“${FRASE_RESERVA.texto}”`;
-    elementos.fioAutor.textContent = `— ${FRASE_RESERVA.autor}`;
+
+    if (ehDev) {
+      const formatado = formatarFioDev(FRASE_RESERVA, estadoApp.formatoDev);
+      elementos.fioDevPrefixo.hidden = false;
+      elementos.fioDevPrefixo.textContent = formatado.prefixo;
+      elementos.fioTexto.textContent = formatado.corpo;
+      elementos.fioAutor.textContent = formatado.autor;
+    } else {
+      elementos.fioDevPrefixo.hidden = true;
+      elementos.fioTexto.textContent = `“${FRASE_RESERVA.texto}”`;
+      elementos.fioAutor.textContent = `— ${FRASE_RESERVA.autor}`;
+    }
     return;
   }
 
   elementos.avisoReserva.hidden = true;
 
-  const idAtual = obterIdAtual(estadoApp.baralhoNormal);
-  const frase = mapaFrases.get(idAtual) ?? FRASE_RESERVA;
-  const progresso = obterProgresso(estadoApp.baralhoNormal);
-
+  const idAtual = obterIdAtual(baralho);
+  const frase = acervo.mapa.get(idAtual) ?? FRASE_RESERVA;
+  const progresso = obterProgresso(baralho);
   const textoRestantes =
     progresso.restantes === 1 ? 'Resta 1' : `Restam ${progresso.restantes}`;
 
   elementos.fioContagem.textContent = `Fio ${progresso.vistas} de ${progresso.total} · ${textoRestantes}`;
   elementos.textoSeloBaralho.textContent = `${progresso.vistas}/${progresso.total} · ${textoRestantes}`;
   elementos.fioCategoriaTexto.textContent = frase.categoria;
-  elementos.fioTexto.textContent = `“${frase.texto}”`;
-  elementos.fioAutor.textContent = `— ${frase.autor}`;
+
+  if (ehDev) {
+    const formatado = formatarFioDev(frase, estadoApp.formatoDev);
+    elementos.fioDevPrefixo.hidden = false;
+    elementos.fioDevPrefixo.textContent = formatado.prefixo;
+    elementos.fioTexto.textContent = formatado.corpo;
+    elementos.fioAutor.textContent = formatado.autor;
+  } else {
+    elementos.fioDevPrefixo.hidden = true;
+    elementos.fioTexto.textContent = `“${frase.texto}”`;
+    elementos.fioAutor.textContent = `— ${frase.autor}`;
+  }
 }
 
 function persistirEstado() {
@@ -142,13 +282,260 @@ function persistirEstado() {
   }
 }
 
+function limparContagemEspera() {
+  if (intervaloEsperaProva !== null) {
+    window.clearInterval(intervaloEsperaProva);
+    intervaloEsperaProva = null;
+  }
+}
+
+function mostrarAvisoProva(titulo, descricao) {
+  elementos.avisoProvaTitulo.textContent = titulo;
+  elementos.avisoProvaDescricao.textContent = descricao;
+  elementos.avisoProva.hidden = false;
+}
+
+function fecharProvaVoltarLeitura() {
+  limparContagemEspera();
+  sessaoProva.ativa = false;
+  document.body.dataset.tela = 'leitura';
+  elementos.secaoProva.hidden = true;
+  elementos.secaoLeitura.hidden = false;
+  renderizarFio();
+  elementos.btnProximoFio.focus();
+}
+
+function limparPrefixoAlternativa(texto) {
+  return texto.replace(/^[A-D]\)\s*/i, '');
+}
+
+function renderizarDesafioAtual() {
+  const desafio = sessaoProva.desafios[sessaoProva.indice];
+  const total = sessaoProva.desafios.length;
+
+  sessaoProva.respondido = false;
+  elementos.provaEtapa.textContent = `Desafio ${sessaoProva.indice + 1} de ${total}`;
+  elementos.provaAcertos.textContent = `Acertos: ${sessaoProva.acertos}`;
+  elementos.provaPergunta.textContent = desafio.pergunta;
+  elementos.provaFeedback.hidden = true;
+  elementos.btnProximoDesafio.hidden = true;
+  elementos.provaAlternativas.textContent = '';
+
+  desafio.alternativas.forEach((textoAlt, idx) => {
+    const letra = LETRAS_ALTERNATIVAS[idx];
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'btn-alternativa';
+    botao.dataset.letra = letra;
+
+    const spanLetra = document.createElement('span');
+    spanLetra.className = 'alternativa-letra';
+    spanLetra.textContent = letra;
+
+    const spanTexto = document.createElement('span');
+    spanTexto.className = 'alternativa-texto';
+    spanTexto.textContent = limparPrefixoAlternativa(textoAlt);
+
+    botao.append(spanLetra, spanTexto);
+    botao.addEventListener('click', () => aoResponderDesafio(letra));
+    elementos.provaAlternativas.append(botao);
+  });
+}
+
+function aoResponderDesafio(letraEscolhida) {
+  if (sessaoProva.respondido) return;
+  sessaoProva.respondido = true;
+
+  const desafio = sessaoProva.desafios[sessaoProva.indice];
+  const avaliacao = avaliarResposta(desafio, letraEscolhida);
+
+  if (avaliacao.acertou) {
+    sessaoProva.acertos += 1;
+  }
+
+  elementos.provaAcertos.textContent = `Acertos: ${sessaoProva.acertos}`;
+
+  const botoes = elementos.provaAlternativas.querySelectorAll('.btn-alternativa');
+  botoes.forEach((botao) => {
+    botao.disabled = true;
+    const letra = botao.dataset.letra;
+    if (letra === avaliacao.respostaCerta) {
+      botao.classList.add('alternativa-certa');
+      const icone = document.createElement('span');
+      icone.className = 'material-symbols-outlined icone-md';
+      icone.setAttribute('aria-hidden', 'true');
+      icone.textContent = 'check_circle';
+      botao.append(icone);
+    } else if (letra === letraEscolhida && !avaliacao.acertou) {
+      botao.classList.add('alternativa-errada');
+      const icone = document.createElement('span');
+      icone.className = 'material-symbols-outlined icone-md';
+      icone.setAttribute('aria-hidden', 'true');
+      icone.textContent = 'cancel';
+      botao.append(icone);
+    }
+  });
+
+  elementos.provaFeedback.classList.toggle('alerta-destaque', avaliacao.acertou);
+  elementos.provaFeedback.classList.toggle('alerta-erro', !avaliacao.acertou);
+  elementos.provaFeedbackIcone.textContent = avaliacao.acertou ? 'check_circle' : 'cancel';
+  elementos.provaFeedbackTitulo.textContent = avaliacao.acertou
+    ? `Boa! Gabarito: ${avaliacao.respostaCerta}`
+    : `Quase! Gabarito: ${avaliacao.respostaCerta}`;
+  elementos.provaFeedbackExplicacao.textContent = avaliacao.explicacao;
+  elementos.provaFeedback.hidden = false;
+
+  const ehUltimo = sessaoProva.indice >= sessaoProva.desafios.length - 1;
+  elementos.textoProximoDesafio.textContent = ehUltimo
+    ? 'Ver resultado'
+    : `Ir para o desafio ${sessaoProva.indice + 2} de ${sessaoProva.desafios.length}`;
+  elementos.btnProximoDesafio.hidden = false;
+  elementos.btnProximoDesafio.focus();
+}
+
+function concluirProva() {
+  const resultado = avaliarResultadoProva(sessaoProva.acertos, sessaoProva.desafios.length);
+  estadoApp.ultimosDesafiosIds = sessaoProva.desafios.map((d) => d.id);
+  elementos.provaEtapaDesafio.hidden = true;
+
+  if (resultado.aprovado) {
+    estadoApp.devDesbloqueado = true;
+    estadoApp.modoAtual = 'dev';
+    estadoApp.ultimaFalhaProvaEm = null;
+    persistirEstado();
+
+    elementos.provaAprovadoTitulo.textContent = `${resultado.acertos} de ${resultado.total} acertos. Bem-vindo ao thread.do.dia!`;
+    elementos.provaResultadoAprovado.hidden = false;
+    elementos.provaResultadoReprovado.hidden = true;
+    elementos.btnEntrarDev.focus();
+    return;
+  }
+
+  estadoApp.ultimaFalhaProvaEm = Date.now();
+  persistirEstado();
+
+  const idNormal = obterIdAtual(estadoApp.baralhoNormal);
+  const fraseNormal = acervos.normal.mapa.get(idNormal) ?? FRASE_RESERVA;
+
+  elementos.provaReprovadoSelo.textContent = `ACESSO NEGADO (${resultado.acertos} de ${resultado.total})`;
+  elementos.provaFraseNormal.textContent = `“${fraseNormal.texto}” — ${fraseNormal.autor}`;
+  elementos.provaResultadoAprovado.hidden = true;
+  elementos.provaResultadoReprovado.hidden = false;
+
+  const atualizarEspera = () => {
+    const restanteMs = obterTempoEsperaRestanteMs(estadoApp.ultimaFalhaProvaEm);
+    if (restanteMs <= 0) {
+      elementos.provaEsperaTexto.textContent =
+        'Espera encerrada! Você já pode voltar e tentar novamente com outros desafios.';
+      limparContagemEspera();
+      return;
+    }
+    const seg = Math.ceil(restanteMs / 1000);
+    elementos.provaEsperaTexto.textContent = `Nova tentativa (com outros desafios) liberada em ${seg}s.`;
+  };
+
+  atualizarEspera();
+  limparContagemEspera();
+  intervaloEsperaProva = window.setInterval(atualizarEspera, 1000);
+  elementos.btnVoltarNormalPosReprovacao.focus();
+}
+
+function aoClicarProximoDesafio() {
+  if (sessaoProva.indice < sessaoProva.desafios.length - 1) {
+    sessaoProva.indice += 1;
+    renderizarDesafioAtual();
+    return;
+  }
+  concluirProva();
+}
+
+function iniciarProvaIdentidade() {
+  if (!aberturaEncerrada) {
+    encerrarAbertura();
+  }
+
+  const restanteMs = obterTempoEsperaRestanteMs(estadoApp.ultimaFalhaProvaEm);
+  if (restanteMs > 0) {
+    const seg = Math.ceil(restanteMs / 1000);
+    mostrarAvisoProva(
+      'Terminal esfriando...',
+      `Aguarde ${seg}s para tentar a prova de identidade novamente com outros desafios.`
+    );
+    return;
+  }
+
+  const sorteio = sortearDesafios(desafiosValidos, estadoApp.ultimosDesafiosIds);
+  if (!sorteio.ok) {
+    mostrarAvisoProva('Prova temporariamente indisponível', sorteio.motivo);
+    return;
+  }
+
+  elementos.avisoProva.hidden = true;
+  sessaoProva = {
+    ativa: true,
+    desafios: sorteio.desafios,
+    indice: 0,
+    acertos: 0,
+    respondido: false,
+  };
+
+  document.body.dataset.tela = 'prova';
+  elementos.secaoLeitura.hidden = true;
+  elementos.secaoProva.hidden = false;
+  elementos.provaEtapaDesafio.hidden = false;
+  elementos.provaResultadoAprovado.hidden = true;
+  elementos.provaResultadoReprovado.hidden = true;
+  aplicarTemaEMarca();
+  renderizarDesafioAtual();
+}
+
+function aoTocarMarca() {
+  if (estadoApp.devDesbloqueado || sessaoProva.ativa || obterModoAtivo() === 'dev') {
+    return;
+  }
+
+  contagemToques += 1;
+
+  if (timerToques !== null) {
+    window.clearTimeout(timerToques);
+  }
+  timerToques = window.setTimeout(() => {
+    contagemToques = 0;
+  }, JANELA_TOQUES_MS);
+
+  if (contagemToques === TOQUES_PISTA) {
+    elementos.btnMarca.classList.remove('marca-pista');
+    void elementos.btnMarca.offsetWidth;
+    elementos.btnMarca.classList.add('marca-pista');
+    if (timerPista !== null) {
+      window.clearTimeout(timerPista);
+    }
+    timerPista = window.setTimeout(() => {
+      elementos.btnMarca.classList.remove('marca-pista');
+    }, 650);
+  }
+
+  if (contagemToques >= TOQUES_DESBLOQUEIO) {
+    contagemToques = 0;
+    if (timerToques !== null) {
+      window.clearTimeout(timerToques);
+      timerToques = null;
+    }
+    iniciarProvaIdentidade();
+  }
+}
+
 function aoClicarProximoFio() {
-  if (usandoReserva) {
+  const modo = obterModoAtivo();
+  const acervo = acervos[modo];
+
+  if (acervo.usandoReserva) {
     renderizarFio();
     return;
   }
 
-  const resultado = avancarBaralho(estadoApp.baralhoNormal);
+  const chave = obterChaveBaralho(modo);
+  const resultado = avancarBaralho(estadoApp[chave]);
 
   if (resultado.cicloConcluido) {
     elementos.painelFimCiclo.hidden = false;
@@ -157,61 +544,104 @@ function aoClicarProximoFio() {
   }
 
   elementos.painelFimCiclo.hidden = true;
-  estadoApp.baralhoNormal = resultado.baralho;
+  elementos.avisoProva.hidden = true;
+  estadoApp[chave] = resultado.baralho;
   persistirEstado();
   renderizarFio();
 }
 
 function aoClicarNovoCiclo() {
-  if (usandoReserva) return;
+  const modo = obterModoAtivo();
+  const acervo = acervos[modo];
+  if (acervo.usandoReserva) return;
 
-  estadoApp.baralhoNormal = reiniciarCiclo(estadoApp.baralhoNormal, idsValidos);
+  const chave = obterChaveBaralho(modo);
+  estadoApp[chave] = reiniciarCiclo(estadoApp[chave], acervo.ids);
   elementos.painelFimCiclo.hidden = true;
   persistirEstado();
   renderizarFio();
   elementos.btnProximoFio.focus();
 }
 
-async function carregarAcervoNormal() {
+function alternarModo() {
+  if (!estadoApp.devDesbloqueado) return;
+  estadoApp.modoAtual = obterModoAtivo() === 'dev' ? 'normal' : 'dev';
+  elementos.painelFimCiclo.hidden = true;
+  elementos.avisoProva.hidden = true;
+  persistirEstado();
+  renderizarFio();
+}
+
+function definirFormatoDev(formato) {
+  estadoApp.formatoDev = normalizarFormatoDev(formato);
+  persistirEstado();
+  renderizarFio();
+}
+
+async function carregarJson(caminho, validador) {
   try {
-    const resposta = await window.fetch('./data/frases-normal.json');
+    const resposta = await window.fetch(caminho);
     if (!resposta.ok) {
       return { validos: [], recusados: [], erroGeral: `Erro HTTP ${resposta.status}` };
     }
     const dados = await resposta.json();
-    return validarFrases(dados);
+    return validador(dados);
   } catch {
-    return { validos: [], recusados: [], erroGeral: 'Falha ao carregar o acervo de frases.' };
+    return { validos: [], recusados: [], erroGeral: 'Falha ao carregar o arquivo.' };
   }
 }
 
-async function iniciar() {
-  iniciarAbertura();
+function configurarAcervo(modo, resultado) {
+  const chave = obterChaveBaralho(modo);
+  if (resultado.validos.length === 0) {
+    acervos[modo] = { mapa: new Map(), ids: [], usandoReserva: true };
+    return;
+  }
 
+  const mapa = new Map(resultado.validos.map((frase) => [frase.id, frase]));
+  const ids = resultado.validos.map((frase) => frase.id);
+  acervos[modo] = { mapa, ids, usandoReserva: false };
+  estadoApp[chave] = sincronizarBaralho(estadoApp[chave], ids);
+}
+
+async function iniciar() {
   const storage = obterStorageSeguro();
   const carregado = carregarEstado(storage);
   estadoApp = carregado.estado;
+
+  if (!estadoApp.devDesbloqueado) {
+    estadoApp.modoAtual = 'normal';
+  }
 
   if (!carregado.armazenamentoDisponivel) {
     elementos.avisoArmazenamento.hidden = false;
   }
 
-  const resultadoAcervo = await carregarAcervoNormal();
+  aplicarTemaEMarca();
+  iniciarAbertura();
 
-  if (resultadoAcervo.validos.length === 0) {
-    usandoReserva = true;
-    renderizarFio();
-  } else {
-    usandoReserva = false;
-    mapaFrases = new Map(resultadoAcervo.validos.map((frase) => [frase.id, frase]));
-    idsValidos = resultadoAcervo.validos.map((frase) => frase.id);
-    estadoApp.baralhoNormal = sincronizarBaralho(estadoApp.baralhoNormal, idsValidos);
-    persistirEstado();
-    renderizarFio();
-  }
+  const [resNormal, resDev, resDesafios] = await Promise.all([
+    carregarJson('./data/frases-normal.json', validarFrases),
+    carregarJson('./data/frases-dev.json', validarFrases),
+    carregarJson('./data/desafios.json', validarDesafios),
+  ]);
 
+  configurarAcervo('normal', resNormal);
+  configurarAcervo('dev', resDev);
+  desafiosValidos = resDesafios.validos;
+  persistirEstado();
+  renderizarFio();
+
+  elementos.btnMarca.addEventListener('click', aoTocarMarca);
   elementos.btnProximoFio.addEventListener('click', aoClicarProximoFio);
   elementos.btnNovoCiclo.addEventListener('click', aoClicarNovoCiclo);
+  elementos.btnAlternarModo.addEventListener('click', alternarModo);
+  elementos.btnFormatoCommit.addEventListener('click', () => definirFormatoDev('commit'));
+  elementos.btnFormatoComentario.addEventListener('click', () => definirFormatoDev('comentario'));
+  elementos.btnVoltarProva.addEventListener('click', fecharProvaVoltarLeitura);
+  elementos.btnProximoDesafio.addEventListener('click', aoClicarProximoDesafio);
+  elementos.btnEntrarDev.addEventListener('click', fecharProvaVoltarLeitura);
+  elementos.btnVoltarNormalPosReprovacao.addEventListener('click', fecharProvaVoltarLeitura);
 }
 
 iniciar();

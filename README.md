@@ -16,6 +16,7 @@ Pílulas diárias de sabedoria em português, curtas, originais e sem propaganda
 - **Baralho embaralhado sem repetição:** exibe um fio por vez a partir de 365 frases originais, mostrando quantas frases já foram vistas e quantas restam, e retoma exatamente de onde você parou ao reabrir no mesmo dispositivo.
 - **Comemoração de fim de ciclo:** celebra a conclusão de todas as frases do baralho e inicia um novo embaralhamento sem repetir imediatamente a última frase vista.
 - **Validação resiliente do acervo:** valida automaticamente frases e desafios (campos obrigatórios, identificador único e limite de 200 caracteres), ignorando itens inválidos sem travar e exibindo uma frase de reserva se o acervo inteiro falhar.
+- **Modo dev (`thread.do.dia`) com prova de identidade:** acesso discreto por 5 toques na marca (com pista visual no 3º toque) que abre 3 desafios de programação (aprovação com 2 acertos e espera de 1 minuto após reprovação); após desbloqueado, mantém a chave fixa nos dois modos, baralhos independentes, abertura em estilo terminal e alternância entre formato de mensagem de commit e comentário de código.
 
 ## Tecnologias
 

@@ -1,0 +1,531 @@
+/* Botão da marca e pista do 3º toque */
+.marca-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  margin-left: calc(var(--space-sm) * -1);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-state-change),
+    background-color var(--motion-state-change);
+}
+
+.marca-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.marca-btn.marca-pista {
+  border-color: var(--color-secondary);
+  background-color: var(--color-surface-low);
+  animation: pulso-pista 380ms ease-out;
+}
+
+.topo-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.btn-modo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-low);
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-label-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-state-change),
+    border-color var(--motion-state-change);
+}
+
+.btn-modo:hover {
+  background-color: var(--color-surface-container);
+}
+
+.btn-modo:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Abertura dev */
+.abertura-dev-linhas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-md);
+  line-height: 1.5;
+}
+
+.abertura-dev-linha {
+  margin: 0;
+}
+
+.tag-ok {
+  color: var(--color-dev-primary);
+  font-weight: 600;
+  margin-right: var(--space-xs);
+}
+
+.cursor-terminal {
+  color: var(--color-dev-primary);
+  animation: piscar-cursor 1s step-end infinite;
+}
+
+/* Seletor Commit / Comentário (somente modo dev) */
+.seletor-formato-dev {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  border-radius: var(--radius-md);
+  background-color: var(--color-dev-surface-low);
+  border: 1px solid var(--color-dev-border);
+}
+
+.btn-formato {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-dev-on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-state-change),
+    color var(--motion-state-change),
+    border-color var(--motion-state-change);
+}
+
+.btn-formato[aria-pressed='true'] {
+  background-color: var(--color-dev-surface-container);
+  color: var(--color-dev-primary);
+  border-color: var(--color-dev-border);
+}
+
+.btn-formato:focus-visible {
+  outline: 2px solid var(--color-dev-primary);
+  outline-offset: 2px;
+}
+
+.fio-dev-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.fio-dev-prefixo {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-sm);
+  font-weight: 600;
+  color: var(--color-dev-primary);
+}
+
+/* =========================================================================
+   Tema Modo Dev (data-modo="dev") e Tela Prova de Identidade (data-tela="prova")
+   ========================================================================= */
+
+body[data-modo='dev'],
+body[data-tela='prova'] {
+  background-color: var(--color-dev-surface);
+  color: var(--color-dev-on-surface);
+}
+
+body[data-modo='dev'] .marca-titulo {
+  font-family: var(--font-mono);
+  font-size: var(--text-headline-md);
+  color: var(--color-dev-primary);
+}
+
+body[data-modo='dev'] .marca-btn:focus-visible,
+body[data-tela='prova'] .marca-btn:focus-visible {
+  outline-color: var(--color-dev-primary);
+}
+
+body[data-modo='dev'] .selo-progresso,
+body[data-tela='prova'] .selo-progresso {
+  background-color: var(--color-dev-surface-low);
+  border-color: var(--color-dev-border);
+  color: var(--color-dev-on-surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-sm);
+}
+
+body[data-modo='dev'] .btn-modo {
+  background-color: var(--color-dev-surface-container);
+  border-color: var(--color-dev-border);
+  color: var(--color-dev-on-surface);
+}
+
+body[data-modo='dev'] .btn-modo:hover {
+  border-color: var(--color-dev-primary);
+}
+
+body[data-modo='dev'] .btn-modo:focus-visible {
+  outline-color: var(--color-dev-primary);
+}
+
+body[data-modo='dev'] .cartao-abertura,
+body[data-modo='dev'] .cartao-fio {
+  background-color: var(--color-dev-surface-terminal);
+  color: var(--color-dev-on-surface);
+  border-color: var(--color-dev-border);
+  border-radius: var(--radius-md);
+}
+
+body[data-modo='dev'] .cartao-abertura:focus-visible {
+  outline-color: var(--color-dev-primary);
+}
+
+body[data-modo='dev'] .abertura-topo,
+body[data-modo='dev'] .abertura-subtitulo,
+body[data-modo='dev'] .fio-meta,
+body[data-modo='dev'] .fio-autor,
+body[data-modo='dev'] .rodape-texto,
+body[data-tela='prova'] .rodape-texto {
+  color: var(--color-dev-on-surface-variant);
+}
+
+body[data-modo='dev'] .abertura-titulo {
+  font-family: var(--font-mono);
+  color: var(--color-dev-primary);
+}
+
+body[data-modo='dev'] .abertura-barra {
+  background-color: var(--color-dev-surface-container);
+}
+
+body[data-modo='dev'] .abertura-barra-preenchimento {
+  background-color: var(--color-dev-primary);
+}
+
+body[data-modo='dev'] .cartao-fio-topo,
+body[data-modo='dev'] .rodape,
+body[data-tela='prova'] .rodape {
+  border-color: var(--color-dev-border);
+}
+
+body[data-modo='dev'] .fio-categoria {
+  background-color: var(--color-dev-primary-container);
+  color: var(--color-dev-on-primary-container);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-sm);
+}
+
+body[data-modo='dev'] .fio-texto {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-lg);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-dev-on-surface);
+}
+
+body[data-modo='dev'] .fio-autor {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-sm);
+}
+
+body[data-modo='dev'] .btn:focus-visible,
+body[data-tela='prova'] .btn:focus-visible {
+  outline-color: var(--color-dev-primary);
+}
+
+body[data-modo='dev'] .btn-primario,
+body[data-tela='prova'] .btn-primario {
+  background-color: var(--color-dev-primary);
+  color: var(--color-dev-on-primary);
+}
+
+body[data-modo='dev'] .btn-secundario,
+body[data-tela='prova'] .btn-secundario {
+  background-color: var(--color-dev-surface-container);
+  color: var(--color-dev-on-surface);
+  border-color: var(--color-dev-border);
+}
+
+body[data-modo='dev'] .btn-secundario:hover,
+body[data-tela='prova'] .btn-secundario:hover {
+  border-color: var(--color-dev-primary);
+}
+
+body[data-modo='dev'] .alerta-destaque,
+body[data-tela='prova'] .alerta-destaque {
+  background-color: var(--color-dev-primary-container);
+  color: var(--color-dev-on-primary-container);
+  border-color: var(--color-dev-primary);
+}
+
+body[data-modo='dev'] .alerta-erro,
+body[data-tela='prova'] .alerta-erro {
+  background-color: var(--color-dev-error-container);
+  color: var(--color-dev-on-error-container);
+  border-color: var(--color-dev-error);
+}
+
+/* =========================================================================
+   Tela Prova de Identidade
+   ========================================================================= */
+
+.prova {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  animation: entrar-superficie var(--motion-surface-enter) both;
+}
+
+.prova-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.prova-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.prova-selo-acertos {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background-color: var(--color-dev-surface-low);
+  border: 1px solid var(--color-dev-border);
+  color: var(--color-dev-primary);
+}
+
+.prova-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background-color: var(--color-dev-surface-terminal);
+  border: 1px solid var(--color-dev-border);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-md);
+  color: var(--color-dev-primary);
+}
+
+.prova-banner-etiqueta {
+  font-size: var(--text-mono-sm);
+  color: var(--color-dev-on-surface-variant);
+}
+
+.prova-cartao {
+  background-color: var(--color-dev-surface-terminal);
+  border: 1px solid var(--color-dev-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.prova-cartao-sucesso {
+  border-color: var(--color-dev-primary);
+}
+
+.prova-cartao-erro {
+  border-color: var(--color-dev-error);
+}
+
+.prova-pergunta {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-headline-md);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-dev-on-surface);
+  text-wrap: balance;
+}
+
+.prova-alternativas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 640px) {
+  .prova-alternativas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.btn-alternativa {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 56px;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-dev-surface-low);
+  border: 1px solid var(--color-dev-border);
+  color: var(--color-dev-on-surface);
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-md);
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-state-change),
+    background-color var(--motion-state-change);
+}
+
+.btn-alternativa:hover:not(:disabled) {
+  border-color: var(--color-dev-primary);
+  background-color: var(--color-dev-surface-container);
+}
+
+.btn-alternativa:focus-visible {
+  outline: 2px solid var(--color-dev-primary);
+  outline-offset: 2px;
+}
+
+.btn-alternativa:disabled {
+  cursor: default;
+}
+
+.btn-alternativa.alternativa-certa {
+  border-color: var(--color-dev-primary);
+  background-color: var(--color-dev-primary-container);
+  color: var(--color-dev-on-primary-container);
+}
+
+.btn-alternativa.alternativa-errada {
+  border-color: var(--color-dev-error);
+  background-color: var(--color-dev-error-container);
+  color: var(--color-dev-on-error-container);
+}
+
+.alternativa-letra {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-dev-surface-container);
+  color: var(--color-dev-on-surface);
+  font-size: var(--text-mono-sm);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.btn-alternativa.alternativa-certa .alternativa-letra {
+  background-color: var(--color-dev-primary);
+  color: var(--color-dev-on-primary);
+}
+
+.alternativa-texto {
+  flex: 1;
+}
+
+.prova-cabecalho-resultado {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-md);
+  font-weight: 600;
+}
+
+.prova-cabecalho-sucesso {
+  color: var(--color-dev-primary);
+}
+
+.prova-cabecalho-erro {
+  color: var(--color-dev-error);
+}
+
+.prova-frase-apoio {
+  margin: 0;
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  background-color: var(--color-dev-surface-low);
+  border: 1px solid var(--color-dev-border);
+  font-family: var(--font-serif);
+  font-size: var(--text-headline-lg);
+  line-height: 1.3;
+  color: var(--color-dev-on-surface);
+}
+
+.prova-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-md);
+}
+
+.barra-acoes-leitura {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.barra-acoes-leitura.somente-proximo {
+  justify-content: flex-end;
+}
+
+@keyframes piscar-cursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulso-pista {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-terminal,
+  .marca-btn.marca-pista,
+  .prova {
+    animation: none;
+  }
+}
