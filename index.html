@@ -133,6 +133,26 @@
             </div>
           </div>
 
+          <!-- Aviso de primeira visita sem conexão -->
+          <div id="aviso-offline-primeira-visita" class="alerta alerta-erro" role="alert" hidden>
+            <span class="material-symbols-outlined icone-md alerta-icone" aria-hidden="true"
+              >wifi_off</span
+            >
+            <div class="alerta-texto">
+              <strong class="alerta-titulo">Sem conexão na primeira visita</strong>
+              <p class="alerta-descricao">
+                Conecte-se à internet uma primeira vez para baixar o acervo completo; depois disso, o
+                Fio do Dia funciona normalmente offline.
+              </p>
+              <div class="fim-ciclo-acoes">
+                <button id="btn-tentar-reconectar" type="button" class="btn btn-secundario">
+                  <span class="material-symbols-outlined icone-md" aria-hidden="true">refresh</span>
+                  <span>Tentar novamente</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
           <!-- Aviso de frase de reserva -->
           <div id="aviso-reserva" class="alerta alerta-erro" role="alert" hidden>
             <span class="material-symbols-outlined icone-md alerta-icone" aria-hidden="true"
