@@ -1,6 +1,12 @@
-# TODO(projeto): nome do projeto
+# Fio do Dia
 
-TODO(projeto): descrição pública
+Pílulas diárias de sabedoria em português, curtas, originais e sem propaganda, para começar o dia sem repetições precoces — com um modo voltado ao público geral e o modo dev (`thread.do.dia`), feito para quem trabalha ou estuda tecnologia.
+
+## Para quem é
+
+- **Leitor do dia a dia:** acompanha frases curtas e originais sem repetições, salva suas favoritas e mantém sua sequência diária.
+- **Dev leitor:** desbloqueia o modo dev (`thread.do.dia`), ri do próprio dia a dia de programação, evolui de nível e compartilha frases com a equipe.
+- **Dev contribuidor:** amplia o acervo com novas frases e desafios e valida tudo no ambiente de testes antes de contribuir.
 
 ## Este projeto foi criado com Urdume
 
