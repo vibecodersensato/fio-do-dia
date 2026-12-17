@@ -1,0 +1,6 @@
+Família: Crimson Pro
+Origem: Google Fonts (fonts.googleapis.com)
+Formato: woff2
+Pesos: 600
+Subconjuntos: latin-ext, latin
+Licença: OFL.txt
