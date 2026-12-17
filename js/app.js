@@ -99,6 +99,9 @@ const elementos = {
   contadorFavoritas: document.getElementById('contador-favoritas'),
   listaFavoritas: document.getElementById('lista-favoritas'),
   favoritasVazio: document.getElementById('favoritas-vazio'),
+  toastFeedback: document.getElementById('toast-feedback'),
+  toastIcone: document.getElementById('toast-icone'),
+  toastMensagem: document.getElementById('toast-mensagem'),
   secaoProva: document.getElementById('secao-prova'),
   btnVoltarProva: document.getElementById('btn-voltar-prova'),
   provaEtapa: document.getElementById('prova-etapa'),
@@ -135,6 +138,8 @@ let contagemToques = 0;
 let timerToques = null;
 let timerPista = null;
 let intervaloEsperaProva = null;
+let timerToast = null;
+const timersBotoes = new WeakMap();
 
 let sessaoProva = {
   ativa: false,
@@ -352,6 +357,57 @@ function obterFraseAtual() {
   return acervo.mapa.get(idAtual) ?? FRASE_RESERVA;
 }
 
+function mostrarToast(mensagem, erro = false) {
+  elementos.toastFeedback.classList.toggle('toast-erro', erro);
+  elementos.toastIcone.textContent = erro ? 'warning' : 'check_circle';
+  elementos.toastMensagem.textContent = mensagem;
+  elementos.toastFeedback.hidden = false;
+
+  if (timerToast !== null) {
+    window.clearTimeout(timerToast);
+  }
+  timerToast = window.setTimeout(() => {
+    elementos.toastFeedback.hidden = true;
+    timerToast = null;
+  }, 3500);
+}
+
+function confirmarBotao(botao, rotuloTemporario) {
+  if (!botao) return;
+  const iconeEl = botao.querySelector('.material-symbols-outlined');
+  const textoEl = botao.querySelector('span:not(.material-symbols-outlined)');
+  if (!textoEl) return;
+
+  if (!botao.dataset.rotuloOriginal) {
+    botao.dataset.rotuloOriginal = textoEl.textContent;
+  }
+  if (iconeEl && !botao.dataset.iconeOriginal) {
+    botao.dataset.iconeOriginal = iconeEl.textContent;
+  }
+
+  const timerAnterior = timersBotoes.get(botao);
+  if (timerAnterior) {
+    window.clearTimeout(timerAnterior);
+  }
+
+  botao.classList.add('btn-feedback-ok');
+  if (iconeEl) iconeEl.textContent = 'check_circle';
+  textoEl.textContent = rotuloTemporario;
+
+  const novoTimer = window.setTimeout(() => {
+    botao.classList.remove('btn-feedback-ok');
+    if (iconeEl && botao.dataset.iconeOriginal) {
+      iconeEl.textContent = botao.dataset.iconeOriginal;
+    }
+    if (botao.dataset.rotuloOriginal) {
+      textoEl.textContent = botao.dataset.rotuloOriginal;
+    }
+    timersBotoes.delete(botao);
+  }, 1800);
+
+  timersBotoes.set(botao, novoTimer);
+}
+
 function mostrarAvisoCompartilhar(titulo, descricao, erro = false) {
   elementos.avisoCompartilhar.classList.toggle('alerta-destaque', !erro);
   elementos.avisoCompartilhar.classList.toggle('alerta-erro', erro);
@@ -359,6 +415,7 @@ function mostrarAvisoCompartilhar(titulo, descricao, erro = false) {
   elementos.avisoCompartilharTitulo.textContent = titulo;
   elementos.avisoCompartilharDescricao.textContent = descricao;
   elementos.avisoCompartilhar.hidden = false;
+  mostrarToast(descricao, erro);
 }
 
 function renderizarListaFavoritas() {
@@ -461,12 +518,15 @@ function fecharTelaCompartilhar() {
   elementos.btnProximoFio.focus();
 }
 
-async function executarCompartilhamentoTexto(formato = 'texto') {
+async function executarCompartilhamentoTexto(formato = 'texto', botaoOrigem = null) {
   const modo = obterModoAtivo();
   const frase = obterFraseAtual();
   const texto = gerarTextoCompartilhamento(frase, modo, formato);
   const res = await compartilharTexto(texto);
   if (res.metodo === 'cancelado') return;
+  if (res.ok) {
+    confirmarBotao(botaoOrigem, res.metodo === 'copia' ? 'Copiado!' : 'Compartilhado!');
+  }
   mostrarAvisoCompartilhar(
     res.ok ? 'Pronto para compartilhar' : 'Não foi possível compartilhar',
     res.mensagem,
@@ -474,7 +534,7 @@ async function executarCompartilhamentoTexto(formato = 'texto') {
   );
 }
 
-async function executarCompartilhamentoImagem() {
+async function executarCompartilhamentoImagem(botaoOrigem = null) {
   const modo = obterModoAtivo();
   const frase = obterFraseAtual();
   const formato = modo === 'dev' ? estadoApp.formatoDev : 'texto';
@@ -495,6 +555,15 @@ async function executarCompartilhamentoImagem() {
 
   const res = await compartilharImagem(elementos.canvasPrevia, textoFallback, nomeArquivo);
   if (res.metodo === 'cancelado') return;
+  if (res.ok) {
+    const rotulo =
+      res.metodo === 'download-png'
+        ? 'Imagem baixada!'
+        : res.metodo === 'nativo-imagem'
+          ? 'Compartilhada!'
+          : 'Texto copiado!';
+    confirmarBotao(botaoOrigem, rotulo);
+  }
   mostrarAvisoCompartilhar(
     res.metodo === 'fallback-texto' ? 'Fallback para texto' : 'Imagem pronta!',
     res.mensagem,
@@ -895,14 +964,16 @@ async function iniciar() {
   elementos.btnVerFavoritas.addEventListener('click', abrirTelaCompartilhar);
   elementos.btnVoltarCompartilhar.addEventListener('click', fecharTelaCompartilhar);
   elementos.btnCompartilharTexto.addEventListener('click', () =>
-    executarCompartilhamentoTexto('texto')
+    executarCompartilhamentoTexto('texto', elementos.btnCompartilharTexto)
   );
-  elementos.btnCompartilharImagem.addEventListener('click', executarCompartilhamentoImagem);
+  elementos.btnCompartilharImagem.addEventListener('click', () =>
+    executarCompartilhamentoImagem(elementos.btnCompartilharImagem)
+  );
   elementos.btnCompartilharComentario.addEventListener('click', () =>
-    executarCompartilhamentoTexto('comentario')
+    executarCompartilhamentoTexto('comentario', elementos.btnCompartilharComentario)
   );
   elementos.btnCompartilharCommit.addEventListener('click', () =>
-    executarCompartilhamentoTexto('commit')
+    executarCompartilhamentoTexto('commit', elementos.btnCompartilharCommit)
   );
   elementos.btnProximoFio.addEventListener('click', aoClicarProximoFio);
   elementos.btnNovoCiclo.addEventListener('click', aoClicarNovoCiclo);

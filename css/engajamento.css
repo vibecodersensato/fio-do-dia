@@ -399,3 +399,73 @@ body[data-modo='dev'] .favoritas-vazio-descricao {
     animation: none;
   }
 }
+
+/* Toast flutuante e retorno visual no botão */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-lg);
+  transform: translateX(-50%);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: min(92vw, 460px);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-sans);
+  font-size: var(--text-label-lg);
+  font-weight: 700;
+  line-height: 1.35;
+  animation: entrar-toast var(--motion-surface-enter) both;
+}
+
+.toast.toast-erro {
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border-color: var(--color-error);
+}
+
+body[data-modo='dev'] .toast {
+  background-color: var(--color-dev-primary);
+  color: var(--color-dev-on-primary);
+  border-color: var(--color-dev-primary);
+}
+
+body[data-modo='dev'] .toast.toast-erro {
+  background-color: var(--color-dev-error-container);
+  color: var(--color-dev-on-error-container);
+  border-color: var(--color-dev-error);
+}
+
+.btn.btn-feedback-ok {
+  background-color: var(--color-secondary);
+  color: var(--color-on-primary);
+  border-color: var(--color-secondary);
+}
+
+body[data-modo='dev'] .btn.btn-feedback-ok {
+  background-color: var(--color-dev-primary-container);
+  color: var(--color-dev-on-primary-container);
+  border-color: var(--color-dev-primary);
+}
+
+@keyframes entrar-toast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
