@@ -29,6 +29,7 @@ import {
   compartilharTexto,
   compartilharImagem,
 } from './compartilhar.js';
+import { ehAmbienteTestes, gerarRelatorioValidacao } from './ambiente-testes.js';
 
 const DURACAO_ABERTURA_MS = 4000;
 const JANELA_TOQUES_MS = 4000;
@@ -60,6 +61,8 @@ const elementos = {
   avisoProva: document.getElementById('aviso-prova'),
   avisoProvaTitulo: document.getElementById('aviso-prova-titulo'),
   avisoProvaDescricao: document.getElementById('aviso-prova-descricao'),
+  avisoOfflinePrimeiraVisita: document.getElementById('aviso-offline-primeira-visita'),
+  btnTentarReconectar: document.getElementById('btn-tentar-reconectar'),
   avisoReserva: document.getElementById('aviso-reserva'),
   avisoArmazenamento: document.getElementById('aviso-armazenamento'),
   painelFimCiclo: document.getElementById('painel-fim-ciclo'),
@@ -83,6 +86,7 @@ const elementos = {
   textoVerFavoritas: document.getElementById('texto-ver-favoritas'),
   btnProximoFio: document.getElementById('btn-proximo-fio'),
   textoSeloBaralho: document.getElementById('texto-selo-baralho'),
+  rodape: document.querySelector('.rodape'),
   rodapeTexto: document.getElementById('rodape-texto'),
   secaoCompartilhar: document.getElementById('secao-compartilhar'),
   btnVoltarCompartilhar: document.getElementById('btn-voltar-compartilhar'),
@@ -903,17 +907,156 @@ function definirFormatoDev(formato) {
   renderizarFio();
 }
 
-async function carregarJson(caminho, validador) {
+async function carregarJson(caminho, validador, opcoesFetch = undefined) {
   try {
-    const resposta = await window.fetch(caminho);
+    const resposta = await window.fetch(caminho, opcoesFetch);
     if (!resposta.ok) {
-      return { validos: [], recusados: [], erroGeral: `Erro HTTP ${resposta.status}` };
+      return {
+        validos: [],
+        recusados: [],
+        erroGeral: `Erro HTTP ${resposta.status}`,
+        erroRede: resposta.status === 503,
+      };
     }
     const dados = await resposta.json();
-    return validador(dados);
+    return { ...validador(dados), erroRede: false };
   } catch {
-    return { validos: [], recusados: [], erroGeral: 'Falha ao carregar o arquivo.' };
+    return {
+      validos: [],
+      recusados: [],
+      erroGeral: 'Falha ao carregar o arquivo.',
+      erroRede: true,
+    };
   }
+}
+
+function registrarServiceWorker() {
+  if ('serviceWorker' in window.navigator) {
+    window.navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+}
+
+function atualizarAvisoOffline(resNormal, resDev) {
+  const falhaTotal = resNormal.validos.length === 0 && resDev.validos.length === 0;
+  const semConexao = window.navigator.onLine === false || (resNormal.erroRede && resDev.erroRede);
+  elementos.avisoOfflinePrimeiraVisita.hidden = !(falhaTotal && semConexao);
+}
+
+function montarBarraAmbienteTestes(relatorioInicial) {
+  if (!ehAmbienteTestes(window.location.hostname) || !elementos.rodape) {
+    return;
+  }
+
+  const secao = document.createElement('section');
+  secao.id = 'barra-ambiente-testes';
+  secao.className = 'barra-testes';
+  secao.setAttribute('aria-label', 'Barra de status do ambiente de testes');
+
+  const cabecalho = document.createElement('div');
+  cabecalho.className = 'barra-testes-cabecalho';
+
+  const spanResumo = document.createElement('span');
+  spanResumo.className = 'barra-testes-resumo';
+
+  const grupoAcoes = document.createElement('div');
+  grupoAcoes.className = 'barra-testes-acoes';
+
+  const btnRodar = document.createElement('button');
+  btnRodar.type = 'button';
+  btnRodar.id = 'btn-rodar-validador';
+  btnRodar.className = 'btn-validador';
+  btnRodar.setAttribute('aria-expanded', 'false');
+
+  const iconePlay = document.createElement('span');
+  iconePlay.className = 'material-symbols-outlined icone-sm';
+  iconePlay.setAttribute('aria-hidden', 'true');
+  iconePlay.textContent = 'play_arrow';
+
+  const textoPlay = document.createElement('span');
+  textoPlay.textContent = 'Rodar validador';
+  btnRodar.append(iconePlay, textoPlay);
+
+  const btnRecolher = document.createElement('button');
+  btnRecolher.type = 'button';
+  btnRecolher.className = 'btn-validador';
+  btnRecolher.hidden = true;
+  btnRecolher.textContent = 'Recolher';
+
+  grupoAcoes.append(btnRodar, btnRecolher);
+  cabecalho.append(spanResumo, grupoAcoes);
+
+  const painelRelatorio = document.createElement('div');
+  painelRelatorio.id = 'relatorio-validacao';
+  painelRelatorio.className = 'relatorio-validacao';
+  painelRelatorio.hidden = true;
+
+  secao.append(cabecalho, painelRelatorio);
+  elementos.rodape.append(secao);
+
+  const renderizarRelatorio = (relatorio, expandir = false) => {
+    spanResumo.textContent = relatorio.resumoTexto;
+    painelRelatorio.textContent = '';
+
+    if (relatorio.tudoValido) {
+      const ok = document.createElement('div');
+      ok.className = 'relatorio-ok';
+      const icone = document.createElement('span');
+      icone.className = 'material-symbols-outlined icone-sm';
+      icone.setAttribute('aria-hidden', 'true');
+      icone.textContent = 'check_circle';
+      const txt = document.createElement('span');
+      txt.textContent = `Acervo 100% válido (${relatorio.totalValidos} itens verificados, 0 recusas).`;
+      ok.append(icone, txt);
+      painelRelatorio.append(ok);
+    } else {
+      const lista = document.createElement('ul');
+      lista.className = 'relatorio-lista';
+      relatorio.recusas.forEach((recusa) => {
+        const li = document.createElement('li');
+        li.className = 'relatorio-item';
+        const ref =
+          recusa.id !== null
+            ? `${recusa.origem} (id: ${recusa.id}, pos: ${recusa.indice})`
+            : recusa.indice !== null
+              ? `${recusa.origem} (pos: ${recusa.indice})`
+              : recusa.origem;
+        li.textContent = `${ref}: ${recusa.motivos.join(' ')}`;
+        lista.append(li);
+      });
+      painelRelatorio.append(lista);
+    }
+
+    if (expandir) {
+      painelRelatorio.hidden = false;
+      btnRecolher.hidden = false;
+      btnRodar.setAttribute('aria-expanded', 'true');
+    }
+  };
+
+  renderizarRelatorio(relatorioInicial, false);
+
+  btnRecolher.addEventListener('click', () => {
+    painelRelatorio.hidden = true;
+    btnRecolher.hidden = true;
+    btnRodar.setAttribute('aria-expanded', 'false');
+  });
+
+  btnRodar.addEventListener('click', async () => {
+    const [n, d, q] = await Promise.all([
+      carregarJson('./data/frases-normal.json', validarFrases, { cache: 'no-store' }),
+      carregarJson('./data/frases-dev.json', validarFrases, { cache: 'no-store' }),
+      carregarJson('./data/desafios.json', validarDesafios, { cache: 'no-store' }),
+    ]);
+
+    const relatorio = gerarRelatorioValidacao({ normal: n, dev: d, desafios: q });
+    renderizarRelatorio(relatorio, true);
+
+    if (relatorio.tudoValido) {
+      console.info('[Fio do Dia] Validação do acervo concluída: 0 recusas.', relatorio);
+    } else {
+      console.warn('[Fio do Dia] Validação encontrou itens recusados:', relatorio.recusas);
+    }
+  });
 }
 
 function configurarAcervo(modo, resultado) {
@@ -943,20 +1086,40 @@ async function iniciar() {
     elementos.avisoArmazenamento.hidden = false;
   }
 
+  registrarServiceWorker();
   aplicarTemaEMarca();
   iniciarAbertura();
 
-  const [resNormal, resDev, resDesafios] = await Promise.all([
-    carregarJson('./data/frases-normal.json', validarFrases),
-    carregarJson('./data/frases-dev.json', validarFrases),
-    carregarJson('./data/desafios.json', validarDesafios),
-  ]);
+  const carregarTudo = async (opcoesFetch = undefined) => {
+    const [resNormal, resDev, resDesafios] = await Promise.all([
+      carregarJson('./data/frases-normal.json', validarFrases, opcoesFetch),
+      carregarJson('./data/frases-dev.json', validarFrases, opcoesFetch),
+      carregarJson('./data/desafios.json', validarDesafios, opcoesFetch),
+    ]);
 
-  configurarAcervo('normal', resNormal);
-  configurarAcervo('dev', resDev);
-  desafiosValidos = resDesafios.validos;
-  persistirEstado();
-  renderizarFio();
+    configurarAcervo('normal', resNormal);
+    configurarAcervo('dev', resDev);
+    desafiosValidos = resDesafios.validos;
+    atualizarAvisoOffline(resNormal, resDev);
+    persistirEstado();
+    renderizarFio();
+
+    return { resNormal, resDev, resDesafios };
+  };
+
+  const { resNormal, resDev, resDesafios } = await carregarTudo();
+  montarBarraAmbienteTestes(
+    gerarRelatorioValidacao({ normal: resNormal, dev: resDev, desafios: resDesafios })
+  );
+
+  elementos.btnTentarReconectar.addEventListener('click', async () => {
+    const res = await carregarTudo({ cache: 'no-store' });
+    if (res.resNormal.validos.length > 0 || res.resDev.validos.length > 0) {
+      mostrarToast('Conexão restabelecida! Acervo carregado com sucesso.');
+    } else {
+      mostrarToast('Ainda sem conexão. Tente novamente quando estiver online.', true);
+    }
+  });
 
   elementos.btnMarca.addEventListener('click', aoTocarMarca);
   elementos.btnFavoritar.addEventListener('click', aoClicarFavoritar);
