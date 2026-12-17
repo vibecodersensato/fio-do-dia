@@ -73,3 +73,23 @@ test('carregarEstado tolera JSON corrompido e indisponibilidade do armazenamento
   assert.equal(resBloqueado.armazenamentoDisponivel, false);
   assert.equal(salvarEstado(storageBloqueado, resBloqueado.estado), false);
 });
+
+test('migrarEstado preserva modo dev, formato escolhido e ids da última tentativa da prova', () => {
+  const salvo = {
+    versaoEsquema: 1,
+    modoAtual: 'dev',
+    devDesbloqueado: true,
+    formatoDev: 'comentario',
+    ultimaFalhaProvaEm: 1700000000000,
+    ultimosDesafiosIds: ['dev-q-001', 'dev-q-002', 'dev-q-003'],
+    baralhoDev: { ordemIds: ['dev-001', 'dev-002'], indiceAtual: 1, ultimaFraseCicloAnterior: null },
+  };
+
+  const migrado = migrarEstado(salvo);
+  assert.equal(migrado.modoAtual, 'dev');
+  assert.equal(migrado.devDesbloqueado, true);
+  assert.equal(migrado.formatoDev, 'comentario');
+  assert.equal(migrado.ultimaFalhaProvaEm, 1700000000000);
+  assert.deepEqual(migrado.ultimosDesafiosIds, ['dev-q-001', 'dev-q-002', 'dev-q-003']);
+  assert.equal(migrado.baralhoDev.indiceAtual, 1);
+});
